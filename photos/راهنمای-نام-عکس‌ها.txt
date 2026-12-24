@@ -1,0 +1,53 @@
+عکس‌ها را در همین پوشه قرار بده. نام فایل باید دقیقاً یکی از نام‌های زیر باشد.
+پسوند دلخواه از بین jpg / jpeg / png / webp مجاز است.
+
+کودکی:
+child1.jpg  = کودکی ۱
+child2.jpg  = کودکی ۲
+child3.jpg  = کودکی ۳
+
+تولد:
+birth1.jpg  = تولد ۱
+birth2.jpg  = تولد ۲
+birth3.jpg  = تولد ۳
+
+نوجوانی و تغییر:
+teen1.jpg   = نوجوانی ۱
+teen2.jpg   = نوجوانی ۲
+hair.jpg    = آغاز تازه
+
+خانواده و کافه:
+fam1.jpg    = خانواده ۱
+fam2.jpg    = خانواده ۲
+cafe1.jpg   = کافه ۱
+cafe2.jpg   = کافه ۲
+father.jpg  = پدر
+
+سفر:
+trip1.jpg   = سفر ۱
+trip2.jpg   = سفر ۲
+trip3.jpg   = سفر ۳
+trip4.jpg   = سفر ۴
+eyes.jpg    = نگاه (عکس عریض)
+
+مدرسه و دوستان:
+school1.jpg = مدرسه ۱
+school2.jpg = مدرسه ۲
+friends1.jpg = دوستان ۱
+friends2.jpg = دوستان ۲
+friends3.jpg = دوستان ۳
+
+روزهای آرام:
+hosp1.jpg   = روزهای آرام ۱
+hosp2.jpg   = روزهای آرام ۲
+hosp3.jpg   = روزهای آرام ۳
+
+امروز:
+today1.jpg  = امروز ۱
+today2.jpg  = امروز ۲
+today3.jpg  = امروز ۳
+today4.jpg  = امروز ۴
+
+مثال:
+اگر عکس کودکی اول را داری، نامش را child1.jpg بگذار و در همین پوشه photos قرار بده.
+اگر فایل تو PNG است، می‌توانی نامش را child1.png بگذاری؛ لازم نیست حتماً JPG باشد.
