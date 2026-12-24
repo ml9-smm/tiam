@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#020309">
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="dark">
-<title>تیام؛ در گذر زمان</title>
+<title>T forever</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -630,7 +630,7 @@ button:focus-visible,.ph:focus-visible{outline:2px solid #c9dbff;outline-offset:
  .txt,.txt-soft .txt,.txt-hero .txt,.txt-quiet .txt{font-size:clamp(23px,7vh,38px)}
  .cap{font-size:15px}.cap::before{margin-bottom:6px}
  .end-inner{gap:7px}.end-star{font-size:27px}.end-l1{font-size:clamp(15px,4.4vh,24px);line-height:1.7}.end-l2{font-size:clamp(17px,5.8vh,29px);line-height:1.65}
- 
+
  .ph.empty{gap:5px;padding:8px}.ph-glyph{width:26px;height:26px}.ph-label,.ph-tag{font-size:11px}
 }
 .reduce-motion *, .reduce-motion *::before,.reduce-motion *::after{animation:none!important;transition:none!important}
@@ -715,7 +715,7 @@ button:focus-visible,.ph:focus-visible{outline:2px solid #c9dbff;outline-offset:
 <div class="grain" aria-hidden="true"></div>
 
 <div id="track" aria-hidden="true"></div>
-<main id="stage" aria-label="داستان تیام"></main>
+<main id="stage" aria-label="Tiam"></main>
 
 <input id="photoPicker" class="sr-only" type="file" accept=".webp,image/webp" multiple aria-label="انتخاب عکس‌های داستان">
 <div class="sr-only" id="photoStatus" role="status"></div>
@@ -729,7 +729,7 @@ button:focus-visible,.ph:focus-visible{outline:2px solid #c9dbff;outline-offset:
   <div class="lb-tools" aria-label="کنترل بزرگ‌نمایی"><button id="zoomOut" class="chrome-btn" type="button" aria-label="کوچک‌نمایی">−</button><button id="zoomReset" class="chrome-btn" type="button" aria-label="اندازهٔ اصلی">۱×</button><button id="zoomIn" class="chrome-btn" type="button" aria-label="بزرگ‌نمایی">+</button></div>
   <div class="lb-hint" id="lbHint"><span id="lbHintText">برای بزرگ‌نمایی دو ضربه بزنید یا با دو انگشت باز کنید</span><span class="lb-zoom" id="lbZoom" hidden></span></div>
 </div>
-<noscript>برای دیدن این تجربه، جاوااسکریپت باید فعال باشد.</noscript>
+<noscript>برای فعال شدن قابلیت هاش باید لینک رو داخل کروم باز کن.</noscript>
 
 <script>
 (() => {
@@ -752,7 +752,7 @@ const EXTS = ['webp'];
 const PACE = .90;
 
 const INTRO = {
-  lines: ['داستانی زیبا،', 'نه برای اتفاق‌هایش،', 'بلکه برای شخصیت اول داستان.'],
+  lines: ['داستانی زیبا،', 'نه برای اتفاق‌هایش،', 'بلکه برای شخصیت اول داستانش.'],
   button: 'اسکرول کن'
 };
 
@@ -777,7 +777,7 @@ const PHOTOS = {
   fam2:    { label: 'خانواده ۲', ratio: 1.05 },
   cafe1:   { label: 'کافه ۱',    ratio: .82 },
   cafe2:   { label: 'کافه ۲',    ratio: .82 },
-  father:  { label: 'پدر',       ratio: .78 },
+  father:  { label: 'خاطره',       ratio: .78 },
   trip1:   { label: 'سفر ۱',     ratio: .82 },
   trip2:   { label: 'سفر ۲',     ratio: .82 },
   trip3:   { label: 'سفر ۳',     ratio: .82 },
@@ -800,49 +800,49 @@ const PHOTOS = {
 const SCENES = [
   { type:'intro',  mood: .18 },
 
-  { type:'text',   text:'از یک روز ساده شروع شد...', mood: .14 },
+  { type:'text',   text: 'همه چی از وقتی شروع شد که دختر کوچوله‌ای چشماشو برای اولین بار باز کرد', mood: .14 },
   { type:'emerge', photos:['child1'], mood: .08, size:'m' },
-  { type:'text',   text:'روزهایی که دنیا کوچک‌تر بود.', mood: .22 },
+  { type:'text',   text:'روزهایی که دنیا رنگی تر بود', mood: .22 },
 
-  { type:'float',  photos:['child2','child3'], captions:['دنیایی از کشف‌های کوچک.','و خنده‌هایی که تمام نمی‌شدند.'], mood: .29, size:'m' },
-  { type:'text',   text:'شمع‌ها یکی‌یکی بیشتر شدند.', mood: .34 },
-  { type:'stack',  photos:['birth1','birth2','birth3'], caption:'هر سال، یک قدم جلوتر.', mood: .38, size:'s' },
-  { type:'text',   text:'و زمان، بی‌صدا می‌گذشت.', mood: .28, variant:'soft' },
-  { type:'text', text:'و استایل‌های تازه‌ای رو امتحان کردی...', mood: .32, variant:'soft' },
-  { type:'rotate', photos:['style1','style2'], captions:['هر بار، یه حال‌وهوای تازه.','و هر بار، بیشتر شبیه خودت.'], mood: .34, size:'m' },
+  { type:'float',  photos:['child2','child3'], captions:['دنیایی از بازی ها','و روزایی که هیچ وقت تکرار نمیشن...'], mood: .29, size:'m' },
+  { type:'text',   text:'روزها یکی‌یکی رد شدند...', mood: .34 },
+  { type:'stack',  photos:['birth1','birth2','birth3'], caption:'هر سال، یک قدم جلوتر اومدی', mood: .38, size:'s' },
+  { type:'text',   text:'و زمان، بی‌صدا می‌گذشت', mood: .28, variant:'soft' },
+  { type:'text', text:'و استایل‌های جدیدی رو تست کردی...', mood: .32, variant:'soft' },
+  { type:'rotate', photos:['style1','style2'], captions:['هر بار، یه تیام جدید','و هر بار، نزدیکتر به کارکتر اصلیت'], mood: .34, size:'m' },
   { type:'text', text:'و یه فرشته به زندگیت اضافه شد...', mood: .48, variant:'soft' },
-  { type:'rise', photos:['angel1','angel2','angel3'], captions:['یه حضور قشنگ.','لحظه‌هایی پر از عشق.','و دنیایی که قشنگ‌تر شد.'], mood: .52, size:'m' },
+  { type:'rise', photos:['angel1','angel2','angel3'], captions:['یه خواهر کوچیکتر','لحظه‌هایی پر از عشق','و دنیایی که قشنگ‌تر شد'], mood: .52, size:'m' },
 
-  { type:'rotate', photos:['teen1','teen2'], captions:['کم‌کم نگاهت عمیق‌تر شد.','و رؤیاهایت بزرگ‌تر.'], mood: .34, size:'m' },
-  { type:'snap',   photos:['hair'], caption:'تیامی جدید متولد شد.', mood: .47, size:'m', overlapIn: .10 },
+  { type:'rotate', photos:['teen1','teen2'], captions:['کم‌کم نگاهت عمیق‌تر شد','و رویاهایت بزرگ‌تر...'], mood: .34, size:'m' },
+  { type:'snap',   photos:['hair'], caption:'تیامی جدید متولد شد', mood: .47, size:'m', overlapIn: .10 },
   { type:'float', photos:['beauty1','beauty2'], captions:['هر روز زیباتر از دیروز...','هر روز زیباتر از دیروز...'], mood: .47, size:'m' },
-  { type:'text',   text:'کم‌کم، خودِ خودت شدی.', mood: .38, variant:'hero' },
-  { type:'text',   text:'کنار آدم‌هایی که دوستشان داشتی.', mood: .43 },
+  { type:'text',   text:'کم‌کم، خودِ خودت شدی', mood: .38, variant:'hero' },
+  { type:'text',   text:'لحظه‌هایی ساختی کنار کسایی که دوسشون داشتی...', mood: .43 },
 
-  { type:'sides',  photos:['fam1','fam2'], captions:['آدم‌هایی که مثل خانه‌اند.','لحظه‌هایی که می‌مانند.'], mood: .50, size:'s' },
-  { type:'grow',   photos:['cafe1','cafe2'], caption:'یک رؤیا که با کمک هم ساخته شد.', mood: .56, size:'s' },
-  { type:'full',   photos:['father'], caption:'بعضی محبت‌ها نیازی به مناسبت ندارند.', mood: .45, size:'full', veil:.42 },
+  { type:'sides',  photos:['fam1','fam2'], captions:['آدم‌هایی که مثل خانواده ان','لحظه‌هایی که برای همیشه در قلبت میمونن'], mood: .50, size:'s' },
+  { type:'grow',   photos:['cafe1','cafe2'], caption:'به آدمایی که دوسشون داشتی کمک کردی رویاشونو بسازن...', mood: .56, size:'s' },
+  { type:'full',   photos:['father'], caption:'[سازنده: این خیلی باحال بود نتونستم نذارمش]', mood: .45, size:'full', veil:.42 },
 
-  { type:'text',   text:'و راه‌هایی که رفتی، جاهایی که دیدی.', mood: .37 },
-  { type:'strip',  photos:['trip1','trip2','trip3','trip4'], caption:'هر مسیر، یک داستان.', mood: .40, size:'s' },
-  { type:'eyes',   photos:['eyes'], caption:'نگاهی که خودش یک داستان است.', mood: -.92, overlapIn: .16, overlapOut: .16 },
-  { type:'text',   text:'و روزهای زیبا، کنار دوستانت.', mood: .42 },
+  { type:'text',   text:'و راه‌هایی که رفتی، تجربه های جدید', mood: .37 },
+  { type:'strip',  photos:['trip1','trip2','trip3','trip4'], caption:'هر سری، یک داستان جدید', mood: .40, size:'s' },
+  { type:'eyes',   photos:['eyes'], caption:'چشمانی به زیبایی ماه...', mood: -.92, overlapIn: .16, overlapOut: .16 },
+  { type:'text',   text:'و روزهای جذاب، کنار دوستات', mood: .42 },
 
-  { type:'float',  photos:['school1','school2'], captions:['روزهای مدرسه، زنگ‌ها و خنده‌ها.','نیمکت‌هایی که پر از خاطره بودند.'], mood: .45, size:'m' },
-  { type:'sequence', photos:['friends1','friends2','friends3'], caption:'آدم‌هایی که روزها را قشنگ‌تر کردند.', mood: .50, size:'m' },
+  { type:'float',  photos:['school1','school2'], captions:['روزهای مدرسه، زنگ‌ تفریح ها و خنده‌ها','روزایی پر از خاطره'], mood: .45, size:'m' },
+  { type:'sequence', photos:['friends1','friends2','friends3'], caption:'آدم‌هایی که روزهاتو و روزاشونو قشنگ‌تر کردی.', mood: .50, size:'m' },
 
-  { type:'text',   text:'روزهایی که آسان نبودند.', mood: -.74, variant:'quiet', overlapIn: .26 },
-  { type:'hospital', photos:['hosp1','hosp2'], captions:['آرام، قدم به قدم.','و ستاره‌ها هنوز بالای سرت بودند.'], mood: -1.0, size:'m' },
-  { type:'text',   text:'اما تو ایستادی، آرام و قوی.', mood: -.42, variant:'hero' },
-  { type:'text',   text:'و کم‌کم، نور برگشت.', mood: .10, variant:'soft' },
+  { type:'text',   text:'روزهایی که سخت بودن', mood: -.74, variant:'quiet', overlapIn: .26 },
+  { type:'hospital', photos:['hosp1','hosp2'], captions:['ولی تو قوی موندی',''], mood: -1.0, size:'m' },
+  { type:'text',   text:'اما تو بازم صبر کردی', mood: -.42, variant:'hero' },
+  { type:'text',   text:'و کم‌کم، نور برگشت', mood: .10, variant:'soft' },
   { type:'text',   text:'و حالا، اینجایی...', mood: .42, variant:'hero' },
 
-  { type:'rise',   photos:['today1','today2','today3'], captions:['حالا، روشن‌تر از همیشه.','با لبخندی که مال خودته.','و راهی که تازه شروع شده.'], mood: .67, size:'m' },
-  { type:'full',   photos:['today4'], caption:'همین‌جا، درخشان‌تر از همیشه.', mood: .86, size:'full', veil:.14 },
+  { type:'rise',   photos:['today1','today2','today3'], captions:['حالا، روشن‌تر از همیشه','با لبخندی که روی لب هاته','و راهی هایی که تازه شروع شده'], mood: .67, size:'m' },
+  { type:'full',   photos:['today4'], caption:'زیباتر از همیشه...', mood: .86, size:'full', veil:.14 },
 
   { type:'ending', mood: 1.0, overlapIn: .30,
-    line1:'از تمام روزهایی که پشت سر گذاشتی تا تمام روزهایی که هنوز نیومدن...',
-    line2:'امیدوارم قشنگ‌ترین اتفاق‌های زندگیت هنوز در راه باشن.' }
+    line1:'از میان تمام اتفاق‌های این دنیا، چه قشنگ که',
+    line2:'زندگی تصمیم گرفت تو رو به این دنیا اضافه کنه، و چه قشنگ‌تر که داستانت ادامه داره...' }
 ];
 
 /* مدت هر صحنه بر حسب «ارتفاع صفحه» (نهایی = مدت × PACE) */
