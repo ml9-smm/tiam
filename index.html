@@ -7,10 +7,14 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="dark">
 <title>T forever</title>
+<link rel="stylesheet" href="./css/site.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="./css/site.css">
+<link rel="preload" href="./assets/moon-crescent.webp" as="image">
+<script defer src="./js/story.js"></script>
+<script defer src="./js/timeline.js"></script>
+<script defer src="./js/main.js"></script>
 </head>
 <body>
 <div class="sky" aria-hidden="true">
@@ -28,7 +32,7 @@
 
 <input id="photoPicker" class="sr-only" type="file" accept="image/*" multiple aria-label="انتخاب عکس‌های داستان">
 <div class="sr-only" id="photoStatus" role="status"></div>
-<div class="progress" id="progress" role="progressbar" aria-label="پیشرفت داستان" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar"></div></div>
+<div class="progress" id="progress" role="progressbar" aria-label="پیشرفت داستان" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="نمایش عکس" aria-hidden="true">
   <div class="lb-view" id="lbView"><img class="lb-img" id="lbImg" alt="" draggable="false"></div>
@@ -39,7 +43,5 @@
   <div class="lb-hint" id="lbHint"><span id="lbHintText">برای بزرگ‌نمایی دو ضربه بزنید یا با دو انگشت باز کنید</span><span class="lb-zoom" id="lbZoom" hidden></span></div>
 </div>
 <noscript>برای فعال شدن قابلیت هاش باید لینک رو داخل کروم باز کنی.</noscript>
-
-<script src="./js/main.js"></script>
 </body>
 </html>

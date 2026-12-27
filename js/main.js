@@ -1,362 +1,7 @@
 (() => {
 'use strict';
 
-/* ═══════════════════════════════════════════════════════════════════════
-   تنظیمات — همه‌چیز از همین‌جا قابل ویرایش است
-   ───────────────────────────────────────────────────────────────────────
-   1) PHOTO_DIR / EXTS : پوشه و پسوندهای عکس‌ها (کنار همین فایل)
-   2) PHOTOS           : کلید هر عکس، برچسب جایگزین و نسبت تقریبی قاب
-                         برای مسیر دلخواه:  key: { label:'...', ratio:.8, src:'photos/name.webp' }
-   3) PACE             : ضریب طول کل تجربه (1 ≈ ۳۴ ارتفاع صفحه؛ ۰٫۸ ≈ ۲۷؛ کمتر = کوتاه‌تر)
-   4) SCENES           : ترتیب صحنه‌ها، متن‌ها، زیرنویس‌ها، mood (-1 تا +1)
-                         و جلوه بصری هر صحنه (art)
-                         duration یا durationPerPhoto بر حسب ارتفاع صفحه (قبل از PACE)
-   ═══════════════════════════════════════════════════════════════════════ */
-const PHOTO_DIR = 'photos/';
-const EXTS = ['webp','jpg','jpeg','png'];
-const PACE = .90;
-
-const PHOTOS = {
-  child1:  { label: 'کودکی ۱',   ratio: .80 },
-  child2:  { label: 'کودکی ۲',   ratio: .80 },
-  child3:  { label: 'کودکی ۳',   ratio: .80 },
-  birth1:  { label: 'تولد ۱',    ratio: .80 },
-  birth2:  { label: 'تولد ۲',    ratio: .80 },
-  birth3:  { label: 'تولد ۳',    ratio: .80 },
-  style1:  { label: 'استایل ۱', ratio: .80 },
-  style2:  { label: 'استایل ۲', ratio: .80 },
-  angel1:  { label: 'فرشته ۱', ratio: .80 },
-  angel2:  { label: 'فرشته ۲', ratio: .80 },
-  angel3:  { label: 'فرشته ۳', ratio: .80 },
-  teen1:   { label: 'نوجوانی ۱', ratio: .80 },
-  teen2:   { label: 'نوجوانی ۲', ratio: .80 },
-  hair:    { label: 'آغاز تازه', ratio: .80 },
-  beauty1: { label: 'زیباتر از دیروز ۱', ratio: .80 },
-  beauty2: { label: 'زیباتر از دیروز ۲', ratio: .80 },
-  fam1:    { label: 'خانواده ۱', ratio: 1.05 },
-  fam2:    { label: 'خانواده ۲', ratio: 1.05 },
-  cafe1:   { label: 'کافه ۱',    ratio: .82 },
-  cafe2:   { label: 'کافه ۲',    ratio: .82 },
-  father:  { label: 'خاطره',       ratio: .78 },
-  trip1:   { label: 'سفر ۱',     ratio: .82 },
-  trip2:   { label: 'سفر ۲',     ratio: .82 },
-  trip3:   { label: 'سفر ۳',     ratio: .82 },
-  trip4:   { label: 'سفر ۴',     ratio: .82 },
-  eyes:    { label: 'نگاه',      ratio: 3.02 },
-  school1: { label: 'مدرسه ۱',   ratio: 1.05 },
-  school2: { label: 'مدرسه ۲',   ratio: 1.05 },
-  friends1:{ label: 'دوستان ۱',  ratio: 1.00 },
-  friends2:{ label: 'دوستان ۲',  ratio: 1.00 },
-  friends3:{ label: 'دوستان ۳',  ratio: 1.00 },
-  hosp1:   { label: 'روزهای آرام ۱', ratio: .80 },
-  hosp2:   { label: 'روزهای آرام ۲', ratio: .80 },
-  today1:  { label: 'امروز ۱',   ratio: .80 },
-  today2:  { label: 'امروز ۲',   ratio: .80 },
-  today3:  { label: 'امروز ۳',   ratio: .80 },
-  today4:  { label: 'امروز ۴',   ratio: .78 }
-};
-
-/* ترتیب داستان — بدون شماره و عنوان فصل */
-const SCENES = [
-  {
-    type: 'intro',
-    art: 'origin',
-    duration: 1.15,
-    mood: .18,
-    lines: ['داستانی زیبا،', 'نه برای اتفاق‌هایش،', 'بلکه برای شخصیت اول داستانش.'],
-    button: 'اسکرول کن'
-  },
-
-  {
-    type: 'text',
-    art: 'origin',
-    duration: 0.80,
-    text: 'همه چی از وقتی شروع شد که دختر کوچوله‌ای چشماشو برای اولین بار باز کرد',
-    mood: .14
-  },
-  {
-    type: 'emerge',
-    art: 'origin',
-    durationPerPhoto: 1.20,
-    photos: ['child1'],
-    mood: .08,
-    size: 'm'
-  },
-  {
-    type: 'text',
-    art: 'origin',
-    duration: 0.80,
-    text: 'روزهایی که دنیا رنگی تر بود',
-    mood: .22
-  },
-
-  {
-    type: 'float',
-    art: 'origin',
-    durationPerPhoto: 0.90,
-    photos: ['child2','child3'],
-    captions: ['دنیایی از بازی ها','و روزایی که هیچ وقت تکرار نمیشن...'],
-    mood: .29,
-    size: 'm'
-  },
-  {
-    type: 'text',
-    art: 'birthday',
-    duration: 0.80,
-    text: 'روزها یکی‌یکی رد شدند...',
-    mood: .34
-  },
-  {
-    type: 'stack',
-    art: 'birthday',
-    durationPerPhoto: 0.95,
-    photos: ['birth1','birth2','birth3'],
-    caption: 'هر سال، یک قدم جلوتر اومدی',
-    mood: .38,
-    size: 's'
-  },
-  {
-    type: 'text',
-    art: 'time',
-    duration: 0.80,
-    text: 'و زمان، بی‌صدا می‌گذشت',
-    mood: .28,
-    variant: 'soft'
-  },
-  {
-    type: 'text',
-    art: 'becoming',
-    duration: 0.80,
-    text: 'و استایل‌های جدیدی رو تست کردی...',
-    mood: .32,
-    variant: 'soft'
-  },
-  {
-    type: 'rotate',
-    art: 'becoming',
-    durationPerPhoto: 0.90,
-    photos: ['style1','style2'],
-    captions: ['هر بار، یه تیام جدید','و هر بار، نزدیکتر به کارکتر اصلیت'],
-    mood: .34,
-    size: 'm'
-  },
-  {
-    type: 'text',
-    art: 'home',
-    duration: 0.80,
-    text: 'و یه فرشته به زندگیت اضافه شد...',
-    mood: .48,
-    variant: 'soft'
-  },
-  {
-    type: 'rise',
-    art: 'home',
-    durationPerPhoto: 0.70,
-    photos: ['angel1','angel2','angel3'],
-    captions: ['یه خواهر کوچیکتر','لحظه‌هایی پر از عشق','و دنیایی که قشنگ‌تر شد'],
-    mood: .52,
-    size: 'm'
-  },
-
-  {
-    type: 'rotate',
-    art: 'becoming',
-    durationPerPhoto: 0.90,
-    photos: ['teen1','teen2'],
-    captions: ['کم‌کم نگاهت عمیق‌تر شد','و رویاهایت بزرگ‌تر...'],
-    mood: .34,
-    size: 'm'
-  },
-  {
-    type: 'snap',
-    art: 'becoming',
-    durationPerPhoto: 1.25,
-    photos: ['hair'],
-    caption: 'تیامی جدید متولد شد',
-    mood: .47,
-    size: 'm',
-    overlapIn: .10
-  },
-  {
-    type: 'float',
-    art: 'becoming',
-    durationPerPhoto: 0.90,
-    photos: ['beauty1','beauty2'],
-    caption: 'هر روز زیباتر از دیروز...',
-    mood: .47,
-    size: 'm'
-  },
-  {
-    type: 'text',
-    art: 'becoming',
-    duration: 0.80,
-    text: 'کم‌کم، خودِ خودت شدی',
-    mood: .38,
-    variant: 'hero'
-  },
-  {
-    type: 'text',
-    art: 'home',
-    duration: 0.80,
-    text: 'لحظه‌هایی ساختی کنار کسایی که دوسشون داشتی...',
-    mood: .43
-  },
-
-  {
-    type: 'sides',
-    art: 'home',
-    durationPerPhoto: 0.90,
-    photos: ['fam1','fam2'],
-    captions: ['آدم‌هایی که مثل خانواده ان','لحظه‌هایی که برای همیشه در قلبت میمونن'],
-    mood: .50,
-    size: 's'
-  },
-  {
-    type: 'grow',
-    art: 'cafe',
-    durationPerPhoto: 0.85,
-    photos: ['cafe1','cafe2'],
-    caption: 'به آدمایی که دوسشون داشتی کمک کردی رویاشونو بسازن...',
-    mood: .56,
-    size: 's'
-  },
-  {
-    type: 'full',
-    art: 'home',
-    durationPerPhoto: 1.32,
-    photos: ['father'],
-    caption: '[سازنده: این خیلی باحال بود نتونستم نذارمش]',
-    mood: .45,
-    size: 'full',
-    veil: .42
-  },
-
-  {
-    type: 'text',
-    art: 'journey',
-    duration: 0.80,
-    text: 'و راه‌هایی که رفتی، تجربه های جدید',
-    mood: .37
-  },
-  {
-    type: 'strip',
-    art: 'journey',
-    durationPerPhoto: 0.64,
-    photos: ['trip1','trip2','trip3','trip4'],
-    caption: 'هر سری، یک داستان جدید',
-    mood: .40,
-    size: 's'
-  },
-  {
-    type: 'eyes',
-    art: 'eyes',
-    duration: 2.20,
-    photos: ['eyes'],
-    caption: 'چشمانی به زیبایی ماه...',
-    mood: -.92,
-    overlapIn: .16,
-    overlapOut: .16
-  },
-  {
-    type: 'text',
-    art: 'friends',
-    duration: 0.80,
-    text: 'و روزهای جذاب، کنار دوستات',
-    mood: .42
-  },
-
-  {
-    type: 'float',
-    art: 'friends',
-    durationPerPhoto: 0.90,
-    photos: ['school1','school2'],
-    captions: ['روزهای مدرسه، زنگ‌ تفریح ها و خنده‌ها','روزایی پر از خاطره'],
-    mood: .45,
-    size: 'm'
-  },
-  {
-    type: 'sequence',
-    art: 'friends',
-    durationPerPhoto: 0.70,
-    photos: ['friends1','friends2','friends3'],
-    caption: 'آدم‌هایی که روزهاتو و روزاشونو قشنگ‌تر کردی.',
-    mood: .50,
-    size: 'm'
-  },
-
-  {
-    type: 'text',
-    art: 'quiet',
-    duration: 0.80,
-    text: 'روزهایی که سخت بودن',
-    mood: -.74,
-    variant: 'quiet'
-  },
-  {
-    type: 'hospital',
-    art: 'quiet',
-    durationPerPhoto: 0.78,
-    photos: ['hosp1','hosp2'],
-    captions: ['ولی تو قوی موندی',''],
-    mood: -1.0,
-    size: 'm'
-  },
-  {
-    type: 'text',
-    art: 'quiet',
-    duration: 0.80,
-    text: 'اما تو بازم صبر کردی',
-    mood: -.42,
-    variant: 'hero'
-  },
-  {
-    type: 'text',
-    art: 'return',
-    duration: 0.80,
-    text: 'و کم‌کم، نور برگشت',
-    mood: .10,
-    variant: 'soft'
-  },
-  {
-    type: 'text',
-    art: 'return',
-    duration: 0.80,
-    text: 'و حالا، اینجایی...',
-    mood: .42,
-    variant: 'hero'
-  },
-
-  {
-    type: 'rise',
-    art: 'return',
-    durationPerPhoto: 0.70,
-    photos: ['today1','today2','today3'],
-    captions: ['حالا، روشن‌تر از همیشه','با لبخندی که روی لب هاته','و راه‌هایی که تازه شروع شده'],
-    mood: .67,
-    size: 'm'
-  },
-  {
-    type: 'full',
-    art: 'return',
-    durationPerPhoto: 1.32,
-    photos: ['today4'],
-    caption: 'زیباتر از همیشه...',
-    mood: .86,
-    size: 'full',
-    veil: .14
-  },
-
-  {
-    type: 'ending',
-    art: 'final',
-    duration: 2.12,
-    mood: 1.0,
-    overlapIn: .30,
-    line1: 'از میان تمام اتفاق‌های این دنیا، چه قشنگ که',
-    line2: 'زندگی تصمیم گرفت تو رو به این دنیا اضافه کنه،',
-    line3: 'و چه قشنگ‌تر که داستانت ادامه داره...'
-  }
-];
+const { PHOTO_DIR, PACE, PHOTOS, SCENES } = TIAM_STORY;
 
 /* ═══════════════════════════════════════════════════════════════════════
    ابزارهای کوچک
@@ -380,8 +25,6 @@ const SV = (window.CSS && CSS.supports && CSS.supports('height', '1svh')) ? 'svh
 
 const el = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
 const sizeCls = cfg => 'ps-' + (cfg.size || 'm');
-const f2 = n => (Math.round(n * 100) / 100).toFixed(2);
-
 let VW = innerWidth, VH = innerHeight;
 const IS_TOUCH = ('ontouchstart' in window) || (navigator.maxTouchPoints || 0) > 0;
 
@@ -409,13 +52,9 @@ function lbClamp(){
 function lbApply(){
   lbClamp();
   lbImg.style.transform = `translate3d(${lbX.toFixed(2)}px,${lbY.toFixed(2)}px,0) scale(${lbZ.toFixed(4)})`;
-  if(lbZ > 1.02){
-    lbZoom.hidden = false;
-    lbZoom.textContent = '×' + (Math.round(lbZ * 10) / 10).toString().replace('.0', '');
-  } else {
-    lbZoom.hidden = true;
-    lbZoom.textContent = '';
-  }
+  const label = lbZ > 1.02 ? '×' + (Math.round(lbZ * 10) / 10) : '';
+  if(lbZoom.textContent !== label) lbZoom.textContent = label;
+  if(lbZoom.hidden !== !label) lbZoom.hidden = !label;
 }
 function lbFit(){
   const nw = lbImg.naturalWidth, nh = lbImg.naturalHeight;
@@ -521,6 +160,7 @@ lbView.addEventListener('pointerdown', e => {
     lbMulti = true; lbMoved = true; lbPinch = null;
     const p = [...lbPts.values()], a = p[0], b = p[1];
     lbPinch = {
+      a, b,
       d0: Math.max(12, Math.hypot(b.x - a.x, b.y - a.y)),
       z0: lbZ, x0: lbX, y0: lbY,
       fx0: (a.x + b.x) / 2 - innerWidth / 2,
@@ -536,7 +176,7 @@ lbView.addEventListener('pointermove', e => {
   if(!p) return;
   p.x = e.clientX; p.y = e.clientY;
   if(lbPts.size >= 2 && lbPinch){
-    const arr = [...lbPts.values()], a = arr[0], b = arr[1];
+    const { a, b } = lbPinch;
     const dist = Math.max(12, Math.hypot(b.x - a.x, b.y - a.y));
     const nz = clamp(lbPinch.z0 * dist / lbPinch.d0, 1, 6);
     const r = nz / lbPinch.z0;
@@ -589,12 +229,16 @@ window.addEventListener('popstate', () => closeLB(true));
    ساخت قاب عکس، بارگذاری تنبل و امن، و به‌روزرسانی ترنسفورم‌ها
    ═══════════════════════════════════════════════════════════════════════ */
 /* هالهٔ رنگیِ هر عکس: نسخهٔ بسیار کوچک و محوِ خود تصویر پشت قاب */
+const tiny = document.createElement('canvas');
+tiny.width = 5;
+tiny.height = 6;
 function addGlow(ph, img){
+  if(ph.classList.contains('static-ph')) return;
   ph.querySelector('.ph-glow')?.remove();
-  const tiny = document.createElement('canvas'); tiny.width = 5; tiny.height = 6;
   const c = el('canvas', 'ph-glow'); c.width = 40; c.height = 48; c.setAttribute('aria-hidden','true');
   const t = tiny.getContext('2d'), g = c.getContext('2d');
   if(!t || !g) return;
+  t.clearRect(0, 0, 5, 6);
   t.drawImage(img, 0, 0, 5, 6);
   g.imageSmoothingQuality = 'high';
   g.drawImage(tiny, 2, 2, 36, 44);
@@ -611,8 +255,8 @@ function makePh(key){
 
   const img = el('img', 'ph-img');
   img.alt = ''; img.decoding = 'async'; img.draggable = false;
-  const cands = d.src ? [d.src] : EXTS.map(ext => PHOTO_DIR + key + '.' + ext);
-  ph._cands = cands; ph._try = 0; ph._img = img;
+  const path = d.src || PHOTO_DIR + key + '.webp';
+  let source = localUrls.get(key) || path;
   let requestDone = null, generation = 0;
   const finishRequest = () => {
     const done = requestDone; requestDone = null;
@@ -628,10 +272,13 @@ function makePh(key){
     ph.setAttribute('role', 'button');
     ph.setAttribute('aria-label', 'بزرگ‌نمایی عکس: ' + (d.label || key));
     ph.dataset.url = img.currentSrc || img.src;
-    ph._failed = false; sceneDirty = true;
+    ph._failed = false;
     ph.removeAttribute('title');
     addGlow(ph, img);
-    if(RM) startLoop();
+    if(ph._shown || ph.classList.contains('static-ph')){
+      sceneDirty = true;
+      if(RM) startLoop();
+    }
   };
   img.addEventListener('load', () => {
     if(!ph._started || !img.naturalWidth){ finishRequest(); return; }
@@ -647,19 +294,15 @@ function makePh(key){
   });
   img.addEventListener('error', () => {
     if(!ph._started) return;
-    if(ph._try + 1 < ph._cands.length){
-      ph._try++;
-      img.src = ph._cands[ph._try];
-    } else {
-      finishRequest();
-      ph._failed = true; sceneDirty = true;
-      ph.classList.add('missing');
-      ph.setAttribute('role','button');
-      ph.setAttribute('aria-label','افزودن عکس '+d.label);
-      if(RM) startLoop();
-      tag.textContent = 'برای افزودن عکس لمس کنید';
-      ph.title = 'فایل ' + key + ' (webp، jpg یا png) را در پوشهٔ photos قرار دهید یا روی قاب بزنید و آن را انتخاب کنید.';
-    }
+    ph._failed = true;
+    ph.classList.add('missing');
+    ph.setAttribute('role','button');
+    ph.setAttribute('aria-label','افزودن عکس '+d.label);
+    tag.textContent = 'برای افزودن عکس لمس کنید';
+    ph.title = 'فایل ' + path + ' را بررسی کنید یا برای انتخاب عکس روی قاب بزنید.';
+    sceneDirty = true;
+    if(RM) startLoop();
+    finishRequest();
   });
 
   const glyph = el('span', 'ph-glyph');
@@ -675,10 +318,10 @@ function makePh(key){
     // The timeline gates src. Native viewport lazy loading is unreliable for hidden, fixed scenes.
     img.loading = 'eager'; img.fetchPriority = priority;
     tag.textContent = 'در حال بارگذاری';
-    img.src = ph._cands[0];
+    img.src = source;
   };
   ph._setLocal = url => {
-    ph._cands = [url]; ph._try = 0;
+    source = url;
     // Selecting a folder of photos should not decode all future images at once.
     if(!ph._started) return;
     ph._revealed = false; ph._failed = false; ph.querySelector('.ph-glow')?.remove();
@@ -690,7 +333,7 @@ function makePh(key){
   ph._evict = () => {
     if(!ph._started || !ph._revealed || requestDone || ph._failed) return;
     generation++;
-    ph._started = false; ph._revealed = false; ph._try = 0;
+    ph._started = false; ph._revealed = false;
     delete ph.dataset.url; ph.tabIndex = -1;
     ph.removeAttribute('role'); ph.removeAttribute('aria-label');
     ph.classList.remove('real','missing'); ph.classList.add('empty');
@@ -711,17 +354,22 @@ function makePh(key){
   return ph;
 }
 
+function setInteractive(node, enabled){
+  const index = enabled ? 0 : -1;
+  if(node.tabIndex !== index) node.tabIndex = index;
+  const pointer = enabled ? 'auto' : 'none';
+  if(node.style.pointerEvents !== pointer) node.style.pointerEvents = pointer;
+}
+
 function setPh(ph, s){
   const o = clamp(s.o == null ? 0 : s.o);
   ph._opacity = o;
-  ph.tabIndex = (ph._revealed || ph._failed) && o >= .25 ? 0 : -1;
-  ph.style.pointerEvents = (ph._revealed || ph._failed) && o >= .25 ? 'auto' : 'none';
+  setInteractive(ph, (ph._revealed || ph._failed) && o >= .25);
   if(o <= .004){
     if(ph._shown !== false){ ph.style.visibility = 'hidden'; ph.style.opacity = '0'; ph._shown = false; }
     return;
   }
-  ph._shown = true;
-  ph.style.visibility = 'visible';
+  if(!ph._shown){ ph.style.visibility = 'visible'; ph._shown = true; }
   ph.style.opacity = o.toFixed(3);
   const x = mo(s.x || 0), y = mo(s.y || 0), z = mo(s.z || 0);
   const ry = mo(s.ry || 0), rz = mo(s.rz || 0), sc = ms(s.s == null ? 1 : s.s);
@@ -733,6 +381,8 @@ function setPh(ph, s){
 function setCap(c, o){
   if(!c) return;
   o = clamp(o);
+  if(c._opacity === o) return;
+  c._opacity = o;
   c.style.opacity = o.toFixed(3);
   c.style.transform = `translate3d(0,${((1 - o) * 9).toFixed(1)}px,0)`;
 }
@@ -761,55 +411,12 @@ function auraSet(aura, op, scale){
 /* ═══════════════════════════════════════════════════════════════════════
    صحنه‌ها: ورود، متن‌ها و پایان
    ═══════════════════════════════════════════════════════════════════════ */
-/* نقش ماه با بافت سطح و افق نور؛ ترسیم یک‌باره، بدون بارگیری تصویر خارجی. */
-function makeFallbackLunarDisc(full){
-  const c=document.createElement('canvas');c.width=c.height=220;c.className='lunar-disc';
-  c.setAttribute('aria-hidden','true');
-  const g=c.getContext('2d');if(!g)return c;
-  const r=101, x=110, y=110, TAU=Math.PI*2;
-  const hash=n=>{const z=Math.sin(n*127.1+32.9)*43758.5453;return z-Math.floor(z);};
-  g.save();g.beginPath();g.arc(x,y,r,0,TAU);g.clip();
-  const face=g.createRadialGradient(x+34,y-39,10,x-14,y+16,146);
-  face.addColorStop(0,full?'#e7e7e0':'#e5e9f4');face.addColorStop(.46,'#b3c1d9');face.addColorStop(.80,'#78869f');face.addColorStop(1,'#333e57');
-  g.fillStyle=face;g.fillRect(0,0,220,220);
-  // Maria, craters, and granular regolith remain visible inside the illuminated limb.
-  const maria=[[.32,.37,.19],[.62,.26,.13],[.58,.57,.24],[.24,.66,.15],[.77,.57,.10],[.45,.78,.08]];
-  for(let i=0;i<maria.length;i++){
-    const [u,v,z]=maria[i],a=u*220,b=v*220,R=z*220;
-    const m=g.createRadialGradient(a,b,0,a,b,R);
-    m.addColorStop(0,'rgba(39,51,74,.38)');m.addColorStop(.52,'rgba(45,58,81,.24)');m.addColorStop(1,'rgba(70,85,110,0)');
-    g.fillStyle=m;g.fillRect(a-R,b-R,R*2,R*2);
-  }
-  for(let i=0;i<93;i++){
-    const a=hash(i+1)*220,b=hash(i+450)*220,R=1.5+Math.pow(hash(i+916),2.8)*13;
-    if(Math.hypot(a-x,b-y)>r-R*.3)continue;
-    g.globalAlpha=.12+hash(i+720)*.16;
-    g.fillStyle='#414e67';g.beginPath();g.ellipse(a,b,R,R*.76,-.35,0,TAU);g.fill();
-    g.strokeStyle='#e3e9f1';g.lineWidth=.85;g.beginPath();g.ellipse(a,b,R,R*.76,-.35,Math.PI*.18,Math.PI*1.04);g.stroke();
-  }
-  for(let i=0;i<2900;i++){
-    const a=hash(i+1500)*220,b=hash(i+9500)*220;g.globalAlpha=.025+hash(i+4700)*.10;
-    g.fillStyle=i%3?'#e9edf6':'#2c3952';g.fillRect(a,b,.7+hash(i+1)*1.25,1);
-  }
-  g.globalAlpha=1;
-  // Earthshine on the night side, with a bright waxing crescent in the first shot.
-  if(!full){
-    const sh=g.createRadialGradient(64,109,66,74,108,113);
-    sh.addColorStop(0,'rgba(2,5,14,.97)');sh.addColorStop(.82,'rgba(2,5,14,.97)');sh.addColorStop(1,'rgba(2,5,14,0)');
-    g.fillStyle=sh;g.fillRect(0,0,220,220);
-    g.fillStyle='rgba(2,5,14,.94)';g.beginPath();g.arc(61,107,101,0,TAU);g.fill();
-  }
-  g.restore();return c;
-}
-/* The photographic discs are served as local WebP assets.
-   Its first-shot crescent uses a spherical terminator and subtle earthshine;
-   the final shot reveals the full texture. The handcrafted moon remains a fallback. */
-// Pre-rendered lunar phases avoid canvas readback and pixel loops on startup.
 const LUNAR_CRESCENT='./assets/moon-crescent.webp';
 const LUNAR_FULL='./assets/moon-full.webp';
 function makeLunarDisc(full){
  const img=el('img','lunar-disc');img.alt='';img.decoding='async';
- img.width=384;img.height=384;img.src=full?LUNAR_FULL:LUNAR_CRESCENT;
+ img.width=384;img.height=384;
+ img.src=full ? LUNAR_FULL : LUNAR_CRESCENT;
  return img;
 }
 function buildIntro(S, cfg){
@@ -826,22 +433,19 @@ function buildIntro(S, cfg){
       '</button>' +
     '</div>';
   layer.appendChild(wrap);
-  $('.intro-moon',wrap).append(makeLunarDisc(false));
+  const moon = $('.intro-moon',wrap);
+  moon.append(makeLunarDisc(false));
   const linesEl = $('.intro-lines', wrap);
   cfg.lines.forEach(t => { const p = el('p'); p.textContent = t; linesEl.appendChild(p); });
   const btn = $('.btn-scroll', wrap);
   $('.btn-label', btn).textContent = cfg.button || 'اسکرول کن';
   btn.addEventListener('click', goToStory);
-  S._btn = btn;
   S.update = p => {
     const o = 1 - easeInOut(seg(p, .16, .96));
     layer.style.opacity = o.toFixed(3);
     wrap.style.transform = `translate3d(0,${mo(-p*VH*.065).toFixed(1)}px,0) scale(${ms(1+p*.045).toFixed(4)})`;
-    const moon=$('.intro-moon',wrap);
     moon.style.transform=`translate3d(${mo(-p*VW*.035).toFixed(1)}px,${mo(-p*VH*.06).toFixed(1)}px,0) rotate(${mo(-p*11).toFixed(1)}deg)`;
-    const active = o > .34;
-    btn.style.pointerEvents = active ? 'auto' : 'none';
-    btn.tabIndex = active ? 0 : -1;
+    setInteractive(btn, o > .34);
   };
 }
 
@@ -865,6 +469,10 @@ function buildText(S, cfg){
     for(let k = 0; k < ws.length; k++){
       const w = ws[k], st = .025 + k * step;
       const e = easeOut(seg(p, st, st + .22));
+      if(w._enter === e && w._exit === ex && w._reduced === RM) continue;
+      w._enter = e;
+      w._exit = ex;
+      w._reduced = RM;
       const o = e * (1 - ex);
       w.style.opacity = o.toFixed(3);
       const dir=k%2===0?1:-1;
@@ -882,7 +490,9 @@ function buildEnding(S, cfg){
   const inner = el('div', 'end-inner');
   const l1 = el('p', 'end-l1'), l2 = el('p', 'end-l2'), l3 = el('p', 'end-l3');
   const orn=el('span','end-orn');orn.setAttribute('aria-hidden','true');orn.textContent='✦';
-  const star=el('span','lunar-mark finale-moon');star.setAttribute('aria-hidden','true');star.append(makeLunarDisc(true));
+  const star = el('span','lunar-mark finale-moon');
+  star.setAttribute('aria-hidden','true');
+  star.append(makeLunarDisc(true));
   star.append(el('i','moon-cloud'),el('i','moon-cloud far'));
   const lastLight=el('span','final-light');lastLight.setAttribute('aria-hidden','true');
   inner.append(star,l1,l2,orn,l3,lastLight); box.appendChild(inner); layer.appendChild(box);
@@ -893,6 +503,9 @@ function buildEnding(S, cfg){
   function reveal(ws, p, base, step, dur){
     for(let k = 0; k < ws.length; k++){
       const w = ws[k], e = easeOut(seg(p, base + k * step, base + k * step + dur));
+      if(w._enter === e && w._reduced === RM) continue;
+      w._enter = e;
+      w._reduced = RM;
       w.style.opacity = e.toFixed(3);
       w.style.transform = `translate3d(0,${mo((1 - e) * 15).toFixed(1)}px,0)`;
 
@@ -900,7 +513,6 @@ function buildEnding(S, cfg){
   }
   S.update = p => {
     inner.style.transform = `translate3d(0,${mo(lerp(10, -8, p)).toFixed(1)}px,0)`;
-    inner.style.setProperty('--ln', (.22 + .78 * easeOut(seg(p, .02, .40))).toFixed(3));
     box.style.setProperty('--glow', easeInOut(seg(p, .04, .55)).toFixed(3));
     reveal(w1, p, .08, st1, .18);
     reveal(w2, p, .32, st2, .20);
@@ -1003,12 +615,11 @@ const SEQ = {
     aura: o => o * .80
   }
 };
-const WARM_TYPES = { rise: true };
 
 function buildSeq(S, cfg, type, n){
   const layer = S.layer, keys = cfg.photos;
   const opts = SEQ[type];
-  const warm = !!opts.warm || !!WARM_TYPES[type];
+  const warm = opts.warm;
   const caps = cfg.captions || (cfg.caption ? [cfg.caption] : []);
   const ps = el('div', 'photo-stage ' + sizeCls(cfg) + (caps.some(Boolean) ? '' : ' no-cap'));
   const aura = el('div', 'photo-aura' + (warm ? ' aura-warm' : ''));
@@ -1267,8 +878,7 @@ function buildEyes(S, cfg){
     const fop = clamp(seg(p, .045, .15)) * (1 - easeInOut(seg(p, .90, .99)));
     frame.style.opacity = fop.toFixed(3);
     ph._opacity = fop * open;
-    ph.tabIndex = (ph._revealed || ph._failed) && ph._opacity >= .4 ? 0 : -1;
-    ph.style.pointerEvents = (ph._revealed || ph._failed) && ph._opacity >= .4 ? 'auto' : 'none';
+    setInteractive(ph, (ph._revealed || ph._failed) && ph._opacity >= .4);
 
     /* دالبی‌این بسیار آرام: از ۰٫۸۹ تا ۱٫۰۴۵ برابر — همیشه کامل داخل کادر */
     const dolly = lerp(.89, 1.045, easeInOut(seg(p, .10, .90)));
@@ -1327,8 +937,13 @@ SCENES.forEach((cfg, idx) => {
   const layer = el('section', 'scene act-' + art);
   layer.setAttribute('aria-hidden', 'true');
   stageEl.appendChild(layer);
-  const S = { cfg, type, art, layer, start, end, span: Math.max(.001, dur), photos: [], active: false, update: () => {} };
+  scenes.push({ cfg, type, art, layer, start, end, span: Math.max(.001, dur), photos: [], update: null });
+});
 
+// Build each scene once, when it enters the preload window or is reached by a jump.
+function prepareScene(S){
+  if(S.update) return;
+  const { cfg, type } = S;
   if(type === 'intro') buildIntro(S, cfg);
   else if(type === 'text') buildText(S, cfg);
   else if(type === 'ending') buildEnding(S, cfg);
@@ -1343,57 +958,11 @@ SCENES.forEach((cfg, idx) => {
     S.cfg = Object.assign({}, cfg, { type: 'text', text: cfg.text || '' });
     buildText(S, S.cfg);
   }
-  scenes.push(S);
-});
+}
 
 const TOTAL_UNITS = Math.max(1, END_UNITS);
-// Photo loads are tied to the story's scroll timeline, not to DOM position.
-const LOAD_AHEAD = 1.45, MAX_PHOTO_REQUESTS = 2;
-const photoSlots = scenes.flatMap(s => s.photos.map((ph,k) => {
-  const n = s.photos.length;
-  const persistent = s.type === 'stack' || s.type === 'grow';
-  const step = s.span / n;
-  let at = s.start + Math.max(0, k - .28) * step;
-  let until = Math.min(s.end, s.start + (k + 1.28) * step);
-  if(s.type === 'stack'){
-    at = s.start + (n > 1 ? .58 * k / (n - 1) : 0) * s.span;
-  } else if(s.type === 'grow'){
-    at = s.start + (k ? .30 : 0) * s.span;
-  } else if(s.type === 'strip'){
-    at = s.start + Math.max(0, k - .75) * step;
-    until = Math.min(s.end, s.start + (k + 1.75) * step);
-  }
-  return {ph, at, until: persistent ? s.end : until};
-})).sort((a,b) => a.at - b.at);
-let lastNearU = 1e9, loadU = 0, pendingLoads = 0;
-function pumpPhotoLoads(){
-  const nearby = photoSlots.filter((slot,i) => !slot.ph._started &&
-    ((slot.at <= loadU + LOAD_AHEAD && slot.until >= loadU - .12) ||
-     (i === 0 && loadU < slot.at)));
-  // On a scroll jump, favor the photo that is actually coming into view.
-  nearby.sort((a,b) => {
-    const rank = s => s.at <= loadU && s.until >= loadU ? 0 : s.at > loadU ? 1 : 2;
-    return rank(a)-rank(b) || a.at-b.at;
-  });
-  for(const slot of nearby){
-    if(pendingLoads >= MAX_PHOTO_REQUESTS) break;
-    if(slot.ph._started) continue;
-    pendingLoads++;
-    slot.ph._start(slot.at <= loadU + .35 || slot === photoSlots[0] ? 'high' : 'low', () => {
-      pendingLoads--;
-      pumpPhotoLoads();
-    });
-  }
-}
-function requestNear(u, force){
-  loadU = u;
-  if(!force && Math.abs(u - lastNearU) < .04) return;
-  lastNearU = u;
-  for(const slot of photoSlots){
-    if(slot.at > u + 5 || slot.until < u - 5) slot.ph._evict?.();
-  }
-  pumpPhotoLoads();
-}
+const timeline = createStoryTimeline(scenes, SEQ, SEQ_OV, prepareScene);
+const ending = scenes[scenes.length - 1];
 
 /* ═══════════════════════════════════════════════════════════════════════
    پس‌زمینه زنده: ستاره‌ها، هاله‌های نرم، کلاغ‌ها و نهنگ‌های پنهان
@@ -1444,22 +1013,6 @@ const ORBS = Array.from({ length: 7 }, (_, i) => ({
 }));
 
 /* ── کلاغ‌ها ── */
-const makePath = d => typeof Path2D === 'function' ? new Path2D(d) : null;
-const P_CROW_BODY = makePath(
-  'M -31 2 C -23 -1 -17 -7 -8 -9 C -1 -10 6 -8 12 -5 '+
-  'C 15 -7 18 -10 22 -10 C 27 -10 31 -7 32 -3 '+
-  'C 35 -3 40 -1 45 2 Q 39 3 31 4 C 28 8 24 11 15 11 '+
-  'C 8 13 -4 11 -14 8 L -29 9 L -43 15 Q -47 16 -45 11 L -34 4 Z'
-);
-const P_CROW_TAIL = makePath('M -14 3 Q -23 2 -32 5 L -48 12 Q -50 13 -47 15 L -40 16 Q -39 15 -37 14 L -32 15 L -26 12 L -19 9 Z');
-const P_CROW_WING = makePath(
-  'M 7 -1 C 1 -13 -3 -23 -16 -35 C -24 -42 -32 -47 -42 -53 '+
-  'Q -45 -54 -43 -50 L -34 -40 Q -43 -43 -49 -47 Q -53 -49 -50 -44 L -39 -33 '+
-  'Q -49 -35 -54 -36 Q -57 -36 -54 -31 L -42 -23 Q -51 -24 -54 -23 Q -56 -22 -52 -19 L -40 -15 '+
-  'Q -48 -15 -48 -12 Q -47 -10 -40 -8 C -27 -4 -16 3 -6 5 Q 1 5 7 -1 Z'
-);
-const P_CROW_FEATHER = makePath('M -9 -12 Q -23 -18 -36 -32 M -13 -8 Q -28 -12 -42 -23 M -16 -3 Q -29 -4 -40 -13');
-const P_CROW_BACK = makePath('M -27 1 C -11 -8 1 -9 12 -5 Q 19 -11 25 -9 Q 31 -8 32 -3');
 const CROW_FLOCKS = [
   { f: .11, y: .20, dir: 1,  x0: .08, n: 1, sp: .15, size: [.50, .57], ph: .4 },
   { f: .34, y: .29, dir: -1, x0: .86, n: 2, sp: .15, size: [.47, .55], ph: 1.8 },
@@ -1478,195 +1031,6 @@ CROW_FLOCKS.forEach((g, gi) => {
   }
 });
 
-/* ── نهنگ‌ها ── */
-// A white-pencil drawing on black paper — intentionally illustrative, not photorealistic.
-// Shape faces right; the raised tail and long flippers make a gently curved, floating pose.
-// A single continuous outline includes the flukes, peduncle, torso and both fins.
-// No independently attached tail or fin pieces can separate from the body.
-const P_WHALE = makePath(
- 'M -83 -47 C -77 -29 -69 -16 -53 -6 C -31 8 -14 10 5 7 '+
- 'C 24 4 41 -1 55 -5 Q 63 -6 68 -8 Q 75 -12 82 -8 C 92 -10 102 -4 110 0 '+
- 'Q 115 4 111 9 C 106 14 99 19 89 26 C 72 39 49 47 30 48 C 5 51 -17 41 -35 29 '+
- 'C -60 13 -77 -2 -90 -30 Q -93 -41 -88 -49 '+
- 'C -92 -58 -98 -65 -108 -70 Q -116 -77 -120 -82 Q -123 -87 -119 -87 '+
- 'C -111 -84 -104 -81 -96 -82 Q -88 -83 -84 -70 '+
- 'C -77 -80 -70 -83 -63 -84 Q -56 -86 -52 -90 Q -51 -82 -57 -74 '+
- 'C -64 -66 -74 -62 -79 -56 Q -83 -51 -83 -47 Z'
-);
-const P_FIN_NEAR = makePath(
- 'M 31 25 C 39 29 40 36 37 45 C 32 57 29 67 21 78 '+
- 'C 12 92 -1 102 -8 104 Q -12 105 -11 99 C -8 85 -7 75 -4 64 '+
- 'Q 0 46 12 35 Q 20 25 31 25 Z'
-);
-const P_FIN_NEAR_EDGE = makePath(
- 'M 31 25 C 39 29 40 36 37 45 C 32 57 29 67 21 78 C 12 92 -1 102 -8 104 '+
- 'Q -12 105 -11 99 C -8 85 -7 75 -4 64 Q 0 46 12 35 '
-);
-const P_FIN_FAR = makePath(
- 'M 46 30 Q 52 42 49 57 C 46 74 35 91 23 98 Q 17 102 18 95 '+
- 'C 20 83 18 72 20 60 Q 24 42 32 33 Z'
-);
-const P_FIN_FAR_EDGE = makePath(
- 'M 46 30 Q 52 42 49 57 C 46 74 35 91 23 98 Q 17 102 18 95 '+
- 'C 20 83 18 72 20 60 Q 24 42 32 33'
-);
-const P_WHALE_MOUTH = makePath(
- 'M 111 7 C 95 1 77 9 68 18 Q 63 21 56 22 M 107 11 Q 96 12 85 17'
-);
-const P_WHALE_GROOVES = makePath(
- 'M 108 11 Q 92 25 73 32 Q 53 41 35 41 '+
- 'M 104 15 Q 84 34 66 40 Q 49 46 31 46 '+
- 'M 97 20 Q 81 37 62 44 M 93 23 Q 76 41 51 46 '+
- 'M 99 12 Q 78 21 66 31 Q 53 38 32 38 '+
- 'M 86 13 Q 70 20 56 28 Q 47 34 34 34 '+
- 'M 78 13 Q 63 19 48 28 Q 40 31 24 32 '+
- 'M 67 16 Q 50 21 35 27 Q 26 29 16 28'
-);
-const P_WHALE_BACK = makePath(
- 'M -85 -46 Q -80 -26 -62 -10 Q -30 16 1 10 '+
- 'Q 24 7 47 0 Q 60 -2 69 -8 Q 76 -14 85 -7 Q 98 -7 111 3 '+
- 'M -86 -37 Q -80 -9 -52 15 Q -33 28 -12 38 '+
- 'M -56 -6 Q -35 10 -15 12 Q 7 15 30 8 '+
- 'M 70 -5 Q 79 -2 82 1 Q 91 -3 102 2'
-);
-const P_WHALE_ACCENTS = makePath(
- 'M -63 -7 Q -50 4 -41 5 M -58 2 Q -43 13 -31 17 M -45 15 Q -31 23 -22 27 '+
- 'M -31 11 Q -19 20 -7 21 M -12 15 Q -2 21 12 19 M 5 12 Q 17 18 33 13 '+
- 'M 20 22 Q 35 20 44 14 M 42 6 Q 52 3 62 2 M 39 17 Q 48 15 55 12 '+
- 'M 71 1 Q 74 2 76 4 M 83 0 L 91 2 M 95 3 L 100 5'
-);
-const P_FIN_NEAR_LINES = makePath(
- 'M 31 30 Q 39 34 37 45 C 32 57 29 67 21 78 Q 16 86 10 90 M 27 35 Q 19 46 14 63 Q 10 80 -6 99 M 18 35 Q 9 51 5 68 '+
- 'M 31 42 Q 25 59 20 68 Q 7 89 -4 97 M 12 47 L 7 60 M 4 75 L -2 87'
-);
-const P_FIN_FAR_LINES = makePath('M 33 39 Q 34 54 28 69 Q 23 85 15 93 M 25 42 Q 21 59 20 71 M 39 49 Q 39 70 27 84');
-const P_TAIL_LINES = makePath('M -84 -69 Q -96 -78 -108 -79 L -117 -84 M -85 -63 Q -101 -70 -111 -78 M -81 -65 Q -72 -77 -61 -82 M -79 -60 Q -66 -65 -57 -77 M -84 -52 Q -87 -60 -87 -66');
-
-// Each hand-drawn layer is rasterized once at 2×, so graphite grain does not flicker or cost animation frames.
-const SKETCH_BOX={left:-130,top:-118,width:260,height:232};
-const sketchRand=n=>{const q=Math.sin(n*127.1+41.78)*43758.5453;return q-Math.floor(q);};
-function graphiteLayer(path,details,kind,outline=path){
- if(!path)return null;
- const c=document.createElement('canvas'),box=SKETCH_BOX;
- c.width=box.width*2;c.height=box.height*2;
- const g=c.getContext('2d');if(!g)return null;
- g.scale(2,2);g.translate(-box.left,-box.top);g.lineCap='round';g.lineJoin='round';
- // Almost-black paper visible inside the drawing, not a solid coloured silhouette.
- g.fillStyle='rgba(6,7,10,.94)';g.fill(path);
- g.save();g.clip(path);
- const ranges=kind==='body'?[-123,-92,238,143]:kind==='tail'?[-37,-45,74,55]:kind==='near'?[-13,25,54,81]:[15,30,39,72];
- const [x0,y0,w,h]=ranges;
- for(let i=0;i<(kind==='body'?900:kind==='tail'?180:220);i++){
-   const X=x0+sketchRand(i+100)*w,Y=y0+sketchRand(i+611)*h;
-   const rand=sketchRand(i+272),len=.45+Math.pow(rand,2.1)*9;
-   // sparse dry-pencil grain, with larger bright fragments around the belly and tail
-   const nearEdge=kind==='body'?Math.min(1,Math.abs(Y-6)/36):.9;
-   if(sketchRand(i+1201)>.38+nearEdge*.53)continue;
-   const theta=(kind==='body'?.22:kind==='tail'?-.61:1.04)+(sketchRand(i+49)-.5)*.8;
-   g.globalAlpha=(.07+sketchRand(i+1701)*.38)*(kind==='body'?.64:1);
-   g.strokeStyle=i%8===0?'#f4f4f4':'#c3c4c6';g.lineWidth=.25+sketchRand(i+599)*.74;
-   g.beginPath();g.moveTo(X,Y);g.lineTo(X+Math.cos(theta)*len,Y+Math.sin(theta)*len);g.stroke();
- }
- // clusters of rougher, overlapping pencil shading; the untouched dark areas remain airy.
- const clusters=kind==='body'?[[89,3,13,5],[68,12,16,6],[48,28,18,8],[15,34,18,9],[-21,23,17,7],[-58,3,12,6],[-76,-21,6,10],[11,10,14,4],[-66,-76,8,4],[-102,-76,9,5]]:kind==='tail'?[[-18,-28,13,5],[18,-29,12,4]]:kind==='near'?[[16,44,7,9],[7,72,5,12],[-4,93,4,5]]:[[30,49,6,8],[23,81,5,8]];
- for(let c0=0;c0<clusters.length;c0++){
-   const [px,py,rx,ry]=clusters[c0];
-   for(let j=0;j<39;j++){
-     const seed=4000+c0*83+j,u=sketchRand(seed),v=sketchRand(seed+426);
-     const angle=u*Math.PI*2,dist=Math.sqrt(v),xx=px+Math.cos(angle)*rx*dist,yy=py+Math.sin(angle)*ry*dist;
-     const len=.65+sketchRand(seed+271)*4.8,slant=kind==='body'?.35:kind==='tail'?-.35:1.04;
-     const th=slant+(sketchRand(seed+441)-.5)*1.25;
-     g.globalAlpha=.13+sketchRand(seed+631)*.41;g.strokeStyle=j%3===0?'#f0f0ef':'#8e9296';g.lineWidth=.25+sketchRand(seed+204)*.83;
-     g.beginPath();g.moveTo(xx,yy);g.lineTo(xx+Math.cos(th)*len,yy+Math.sin(th)*len);g.stroke();
-   }
- }
- g.restore();
- // Contours carry the uneven layered white-pencilled edges of the reference.
- g.strokeStyle='#c9cbcf';g.lineWidth=1.16;g.globalAlpha=.76;g.stroke(outline);
- g.save();g.translate(.55,-.4);g.strokeStyle='#f0f0f0';g.globalAlpha=.31;g.lineWidth=.55;g.stroke(outline);g.restore();
- g.save();g.translate(-.65,.53);g.strokeStyle='#9b9da1';g.globalAlpha=.23;g.lineWidth=1.05;g.stroke(outline);g.restore();
- details.forEach((detail,i)=>{
-   if(!detail)return;
-   g.strokeStyle='#dddee0';g.globalAlpha=kind==='body'?(i===0?.73:.45):.62;g.lineWidth=i===0?1.05:.75;g.stroke(detail);
-   g.save();g.translate(.37,.51);g.globalAlpha=.21;g.lineWidth=.48;g.stroke(detail);g.restore();
- });
- if(kind==='body'){
-  g.globalAlpha=.88;g.fillStyle='#dedfe2';g.beginPath();g.ellipse(80,4,1.8,1.25,-.2,0,Math.PI*2);g.fill();
-  g.globalAlpha=.9;g.fillStyle='#121318';g.beginPath();g.arc(80.7,4,.65,0,Math.PI*2);g.fill();
-  [[103,2],[97,-2],[89,-5],[70,-7],[61,-2]].forEach(([x,y],i)=>{g.globalAlpha=.45;g.fillStyle='#dadbdd';g.beginPath();g.arc(x,y,.9+(i%2)*.3,0,Math.PI*2);g.fill();});
- }
- // Dry strokes: tiny random paper flecks break up the continuous ink-like outlines.
- g.globalCompositeOperation='destination-out';g.fillStyle='#000';
- const speckCount=kind==='body'?4800:1800;
- for(let i=0;i<speckCount;i++){
-   const n=i+17120,xx=x0+sketchRand(n)*w,yy=y0+sketchRand(n+731)*h;
-   g.globalAlpha=.14+sketchRand(n+397)*.42;
-   g.fillRect(xx,yy,.18+sketchRand(n+483)*.62,.18+sketchRand(n+881)*.62);
- }
- g.globalCompositeOperation='source-over';g.globalAlpha=1;return c;
-}
-let whaleSketch=null,whaleWarp=null;
-const WARP_PAD=25, WARP_W=SKETCH_BOX.width+WARP_PAD*2, WARP_H=SKETCH_BOX.height+WARP_PAD*2;
-function makeArtCanvas(w,h){const c=document.createElement('canvas');c.width=w*2;c.height=h*2;return c;}
-function prepareWhaleSketch(){
- if(!whaleSketch){
-   const torso=graphiteLayer(P_WHALE,[P_WHALE_MOUTH,P_WHALE_GROOVES,P_WHALE_BACK,P_WHALE_ACCENTS,P_TAIL_LINES],'body');
-   const near=graphiteLayer(P_FIN_NEAR,[P_FIN_NEAR_LINES],'near',P_FIN_NEAR_EDGE);
-   const far=graphiteLayer(P_FIN_FAR,[P_FIN_FAR_LINES],'far',P_FIN_FAR_EDGE);
-   whaleSketch={torso,near,far};whaleWarp=makeArtCanvas(WARP_W,WARP_H);
- }
- return whaleSketch;
-}
-function whaleWave(x,phase){
- if(RM)return 0;
- const u=clamp((100-x)/221,0,1);
- // The movement starts imperceptibly near the head and grows towards the tail.
- return Math.sin(phase-u*2.7)*(1.2+16.5*Math.pow(u,2.1));
-}
-function flexWhale(phase){
- const sprite=prepareWhaleSketch().torso,b=SKETCH_BOX;
- if(!sprite||!whaleWarp||RM)return sprite;
- const g=whaleWarp.getContext('2d');if(!g)return sprite;
- const baseX=-b.left+WARP_PAD,baseY=-b.top+WARP_PAD;
- g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,WARP_W,WARP_H);
- const columns=20,step=b.width/columns;
- for(let i=0;i<columns;i++){
-   const x0=b.left+i*step,x1=x0+step,d0=whaleWave(x0,phase),d1=whaleWave(x1,phase),m=(d1-d0)/step;
-   const eps=.20,srcL=Math.max(0,i*step-eps),srcR=Math.min(b.width,(i+1)*step+eps);
-   g.save();g.translate(baseX,baseY);g.transform(1,m,0,1,0,d0-m*x0);
-   const cropTop=-96,cropBottom=54;
-   g.drawImage(sprite,srcL*2,(cropTop-b.top)*2,(srcR-srcL)*2,(cropBottom-cropTop)*2,b.left+srcL,cropTop,srcR-srcL,cropBottom-cropTop);g.restore();
- }
- return whaleWarp;
-}
-// Each fin is painted as a long articulated pectoral with a fixed shoulder.
-// Its root follows the exact same torso deformation, the tips lag through a soft S-bend.
-function paintWhaleFin(sprite,far,phase,alpha){
- if(!sprite)return;
- const b=SKETCH_BOX,rootX=far?38:23,rootY=far?35:30;
- const lag=phase-(far?1.42:.57),sweep=RM?0:Math.sin(lag);
- // visibly wide, but leisurely strokes; the two flippers are slightly out of phase
- const angle=(far?-.40:.08)+(RM?0:(far?.35:.64)*sweep);
- const length=RM?1:.86+.14*Math.cos(lag-.43);
- const breadth=RM?1:.88+.12*Math.cos(lag+.35);
- const localSlope=(whaleWave(rootX+1,phase)-whaleWave(rootX-1,phase))*.5;
- cx.save();cx.translate(rootX,rootY+whaleWave(rootX,phase));cx.rotate(angle+Math.atan(localSlope));cx.scale(breadth,length);
- // Bend distal tissue instead of moving a stiff fin like a flat hinged plate.
- const rows=8,top=rootY-9,bottom=110,step=(bottom-top)/rows;
- const cropL=far?14:-15,cropR=far?55:44,cropW=cropR-cropL;
- for(let j=0;j<rows;j++){
-   const y0=top+j*step,y1=y0+step;
-   const off=y=>{
-     const v=clamp((y-rootY)/75,0,1);
-     return RM?0:Math.sin(lag-v*1.3)*(far?6.0:10.0)*v*v;
-   };
-   const d0=off(y0),d1=off(y1),m=(d1-d0)/step,srcT=Math.max(b.top,y0-.18),srcB=Math.min(b.top+b.height,y1+.18);
-   if(srcB<=srcT)continue;
-   cx.save();cx.translate(-rootX,-rootY);cx.transform(1,0,m,1,d0-m*y0,0);
-   cx.globalAlpha=alpha;cx.drawImage(sprite,(cropL-b.left)*2,(srcT-b.top)*2,cropW*2,(srcB-srcT)*2,cropL,srcT,cropW,srcB-srcT);cx.restore();
- }
- cx.restore();
-}
 const WHALES = [
   { f: .20, y0: .62, maxW: 325, sp: .105, ph: .5, a: .039, spd: .105 },
   { f: .50, y0: .44, maxW: 370, sp: .100, ph: 2.3, a: .033, spd: .090 },
@@ -1674,115 +1038,19 @@ const WHALES = [
 ];
 
 let shoot = null;
-// Ink-wash raven: bold silhouette, separated finger-like flight feathers and a tiny glint in the eye.
-// The artwork is an original interpretation of the supplied brush-painted reference.
-const RAVEN_BODY = makePath(
- 'M -76 24 L -58 12 Q -46 7 -36 7 C -25 0 -18 -3 -5 -4 '+
- 'C 8 -4 15 -7 22 -13 Q 29 -18 35 -17 Q 44 -16 49 -11 '+
- 'Q 57 -13 67 -10 Q 76 -9 81 -6 Q 80 -5 72 -4 '+
- 'C 61 -2 55 2 50 5 Q 43 12 35 14 C 24 24 8 24 -4 23 '+
- 'Q -14 27 -24 22 L -35 19 L -46 26 L -43 21 L -65 34 L -60 27 L -76 32 L -67 24 Z'
-);
-// Wing control points are shared by all phases. The long primaries fan apart like a loaded ink brush.
-const RAVEN_WING = [
- ['M',10,3],['C',7,-11,0,-24,-14,-35],['C',-26,-40,-33,-48,-38,-66],
- ['L',-43,-88],['Q',-46,-103,-51,-107],['L',-53,-98],['L',-50,-81],
- ['C',-49,-68,-46,-57,-38,-46],['Q',-45,-48,-51,-57],['L',-65,-79],
- ['L',-70,-85],['L',-68,-73],['L',-63,-60],['Q',-54,-44,-43,-39],
- ['Q',-54,-39,-63,-47],['L',-76,-62],['L',-84,-65],['L',-79,-52],
- ['Q',-73,-42,-65,-37],['L',-58,-33],['Q',-53,-30,-44,-28],
- ['Q',-55,-24,-68,-33],['L',-79,-38],['L',-74,-29],['L',-68,-23],
- ['Q',-57,-17,-43,-15],['Q',-49,-9,-60,-9],['L',-56,-4],['L',-49,-6],
- ['L',-53,0],['L',-46,-1],['L',-49,4],['Q',-41,9,-33,9],
- ['C',-24,15,-12,16,-3,11],['Q',6,10,10,3],['Z']
-];
-const RAVEN_WING_LINES=[
- [[-5,-3],[-17,-19],[-31,-36],[-48,-72]],
- [[-8,0],[-26,-13],[-43,-29],[-63,-46]],
- [[-13,5],[-31,-4],[-49,-17],[-68,-24]],
- [[-11,-9],[-21,-28],[-32,-40],[-39,-54]]
-];
-function ravenWingPose(phase,far){
- // Project the curved wing from shoulder to wrist. Outermost feathers follow with delayed flex.
- const pos=(x,y)=>{
-   const u=clamp((Math.abs(y)+Math.abs(x)*.25)/102,0,1);
-   const lift=Math.sin(phase-u*.40);
-   const sweep=Math.cos(phase-u*.35);
-   const span=.79+.20*Math.abs(Math.sin(phase));
-   const px=x*span+u*u*10*sweep;
-   const py=y*(.10+.91*lift)+u*u*7*Math.sin(phase-.8);
-   return far?[6-px*.72,-4+py*.77]:[px,py];
- };
- const path=new Path2D();
- for(const cmd of RAVEN_WING){
-  const [op,...values]=cmd;if(op==='Z'){path.closePath();continue;}
-  const points=[];for(let i=0;i<values.length;i+=2)points.push(...pos(values[i],values[i+1]));
-  if(op==='M')path.moveTo(...points);else if(op==='L')path.lineTo(...points);else if(op==='Q')path.quadraticCurveTo(...points);else path.bezierCurveTo(...points);
- }
- return {path,pos};
+let fallbackArt = null, fallbackRequested = false;
+function loadFallback(){
+  if(fallbackRequested || typeof Path2D !== 'function') return;
+  fallbackRequested = true;
+  const script = document.createElement('script');
+  script.src = './js/creature-fallback.js';
+  script.onload = () => {
+    fallbackArt = createCreatureFallback(cx, motionQuery, clamp, smooth, lerp);
+    if(RM) startLoop();
+  };
+  document.head.appendChild(script);
 }
-let ravenInkGrain=null;
-function getRavenInkGrain(){
- if(ravenInkGrain)return ravenInkGrain;
- const c=document.createElement('canvas');c.width=c.height=160;const g=c.getContext('2d');if(!g)return null;
- const n=160,im=g.createImageData(n,n);
- const grid=(x,y,k)=>sketchRand(x*9271+y*15731+k);
- const noise=(x,y,k)=>{
-   const ix=Math.floor(x),iy=Math.floor(y),fx=smooth(x-ix),fy=smooth(y-iy);
-   return lerp(lerp(grid(ix,iy,k),grid(ix+1,iy,k),fx),lerp(grid(ix,iy+1,k),grid(ix+1,iy+1,k),fx),fy);
- };
- for(let y=0;y<n;y++)for(let x=0;x<n;x++){
-   const coarse=noise(x/21,y/21,91),fine=noise(x/5,y/5,311),fiber=sketchRand(x+y*n+591);
-   const v=clamp(28+coarse*86+fine*54+fiber*27,0,255),i=(y*n+x)*4;
-   im.data[i]=v;im.data[i+1]=v;im.data[i+2]=v+2;im.data[i+3]=255;
- }
- g.putImageData(im,0,0);ravenInkGrain=c;return c;
-}
-function drawCrowArt(c,x,y,scale,ts,alpha){
- if(!RAVEN_BODY)return;
- const cycle=RM?1.45:ts*5.0+c.ph;
- const bank=RM?0:-.075+Math.cos(cycle-.31)*.045+Math.sin(ts*.53+c.ph)*.04;
- cx.save();cx.translate(x,y);cx.rotate(bank*c.dir);cx.scale(c.dir*scale,scale);
- const wing=(far)=>{
-   const phase=cycle-(far?.13:0),pose=ravenWingPose(phase,far),p=pose.path;
-   cx.globalAlpha=alpha*(far?.83:1);cx.fillStyle=far?'#74777b':'#8c8d90';cx.fill(p);
-   // An ink-paper grain overlay is clipped to the wing. No drawn stripes or metallic gradient.
-   cx.save();cx.clip(p);
-   const texture=getRavenInkGrain();
-   if(texture){cx.globalAlpha=alpha*(far?.24:.31);cx.drawImage(texture,-100,-130,200,260);}
-   for(const chain of RAVEN_WING_LINES){
-    cx.globalAlpha=alpha*(far?.06:.09);cx.lineWidth=.6;cx.strokeStyle='#c9cacc';cx.beginPath();
-    chain.forEach(([a,b],i)=>{const [px,py]=pose.pos(a,b);i?cx.lineTo(px,py):cx.moveTo(px,py);});cx.stroke();
-   }
-   cx.restore();
- };
- // Far wing is behind the torso; the broad near wing overlaps the shoulder like a single ink silhouette.
- wing(true);
- cx.globalAlpha=alpha;cx.fillStyle='#8c8d90';cx.fill(RAVEN_BODY);
- cx.save();cx.clip(RAVEN_BODY);
- const texture=getRavenInkGrain();if(texture){cx.globalAlpha=alpha*.31;cx.drawImage(texture,-80,-55,160,110);}
- cx.restore();
- wing(false);
- // The head is kept legible as a striking, sharply tapered brush silhouette.
- cx.globalAlpha=alpha*.90;cx.fillStyle='#d5d9de';cx.beginPath();cx.arc(37,-11,1.55,0,Math.PI*2);cx.fill();
- cx.restore();
-}
-function drawWhaleArt(wh,x,y,sc,heading,ts,alpha){
- const phase=RM?0:ts*1.38+wh.ph,parts=prepareWhaleSketch(),art=flexWhale(phase),b=SKETCH_BOX;
- if(!art)return;
- const padded=art===whaleWarp;
- cx.save();cx.translate(x,y);
- cx.rotate((RM?0:Math.sin(phase-.45)*.065)*heading);
- cx.scale(heading*sc,sc);
- paintWhaleFin(parts.far,true,phase,alpha*.67);
- cx.globalAlpha=alpha;
- if(padded)cx.drawImage(art,b.left-WARP_PAD,b.top-WARP_PAD,WARP_W,WARP_H);
- else cx.drawImage(art,b.left,b.top,b.width,b.height);
- paintWhaleFin(parts.near,false,phase,alpha);
- cx.restore();
-}
-// Pre-rendered motion atlases are embedded lossless WebP, so the complete experience
-// remains a single offline HTML. The procedural rig is retained as a fallback.
+
 function creatureAtlas(data,n,cols,w,h,scale){
  const a={n,cols,w,h,scale,image:null,ready:false,failed:false,loading:false};
  a.load=()=>{
@@ -1790,11 +1058,12 @@ function creatureAtlas(data,n,cols,w,h,scale){
    if(typeof Image!=='function'){a.failed=true;return;}
    a.loading=true;
    const img=new Image();a.image=img;img.decoding='async';
-   const fail=()=>{a.failed=true;a.loading=false;};
+   const fail=()=>{a.failed=true;a.loading=false;loadFallback();};
    img.onload=()=>{
      const complete=()=>{
        a.ready=img.naturalWidth===cols*w && img.naturalHeight===Math.ceil(n/cols)*h;
-       a.loading=false;a.failed=!a.ready;
+       if(!a.ready){fail();return;}
+       a.loading=false;
        if(RM)startLoop();
      };
      if(typeof img.decode==='function')img.decode().then(complete,complete);else complete();
@@ -1816,16 +1085,16 @@ function drawWhale(wh,x,y,sc,heading,ts,alpha){
  const phase=RM?0:ts*1.38+wh.ph;
  if(WHALE_ATLAS.ready){paintAtlas(WHALE_ATLAS,phase,x,y,sc,heading,alpha);return;}
  WHALE_ATLAS.load();
- if(WHALE_ATLAS.failed)drawWhaleArt(wh,x,y,sc,heading,ts,alpha);
+ if(WHALE_ATLAS.failed)fallbackArt?.drawWhaleArt(wh,x,y,sc,heading,ts,alpha);
 }
 function drawCrow(c,x,y,scale,ts,alpha){
  const phase=RM?1.45:ts*5+c.ph;
  if(RAVEN_ATLAS.ready){paintAtlas(RAVEN_ATLAS,phase,x,y,scale,c.dir,alpha,RM?0:Math.sin(ts*.53+c.ph)*.04);return;}
  RAVEN_ATLAS.load();
- if(RAVEN_ATLAS.failed)drawCrowArt(c,x,y,scale,ts,alpha);
+ if(RAVEN_ATLAS.failed)fallbackArt?.drawCrowArt(c,x,y,scale,ts,alpha);
 }
 function drawHidden(ts,sy,totalPx,mood,starScale){
-  if(!P_CROW_BODY||!P_WHALE)return;
+  if(typeof Path2D !== 'function')return;
   const k=clamp(Math.min(W,H)/390,.60,1.22);
   const storyProgress=clamp(sy/Math.max(1,totalPx));
   // Leave the opening and closing moon shots undisturbed; dissolve nearby wildlife gently.
@@ -1868,7 +1137,6 @@ function drawSky(now, dt, sy, totalPx, mood, fx){
   const dimK = clamp(.78 + mood * .38, .32, 1.1);
   const mf = dimK * fx.starScale;
   const motion = fx.motion;
-  const tA = RM ? 0 : ts * motion;
 
   cx.globalCompositeOperation = 'lighter';
   const orbScale = clamp(Math.min(W, H) / 420, .82, 1.65);
@@ -1890,10 +1158,17 @@ function drawSky(now, dt, sy, totalPx, mood, fx){
   drawHidden(ts, sy, totalPx, mood, fx.starScale);
 
   const spanY = H + 160, spanX = W + 120;
+  for(const layer of STAR_LAYERS){
+    layer.scrollX = sy * layer.px;
+    layer.tiltX = tiltX * layer.tilt;
+    layer.scrollY = sy * layer.py;
+    layer.driftY = RM ? 0 : ts * layer.drift * motion;
+  }
+  let previousWarm;
   for(const s of stars){
     const L = STAR_LAYERS[s.l];
-    const y = mod(s.y * spanY - sy * L.py - (RM ? 0 : ts * L.drift * motion) + 80, spanY) - 80;
-    const x = mod(s.x * spanX + sy * L.px + tiltX * L.tilt + 60, spanX) - 60;
+    const y = mod(s.y * spanY - L.scrollY - L.driftY + 80, spanY) - 80;
+    const x = mod(s.x * spanX + L.scrollX + L.tiltX + 60, spanX) - 60;
     if(x < -8 || x > W+8 || y < -8 || y > H+8) continue;
     const twk = RM ? 1 : (1 - s.twA) + s.twA * Math.sin(ts * s.tw * motion + s.ph);
     let a = s.a * twk * mf;
@@ -1901,7 +1176,10 @@ function drawSky(now, dt, sy, totalPx, mood, fx){
     a = clamp(a, 0, 1);
     if(a <= .015) continue;
     cx.globalAlpha = a;
-    cx.fillStyle = s.warm ? '#ffe7c8' : '#e8f2ff';
+    if(previousWarm !== s.warm){
+      cx.fillStyle = s.warm ? '#ffe7c8' : '#e8f2ff';
+      previousWarm = s.warm;
+    }
     cx.beginPath();
     cx.arc(x, y, s.r, 0, 6.2831853);
     cx.fill();
@@ -1940,49 +1218,82 @@ const artSeed = Array.from({length:64},(_,i)=>{
  const frac=n=>n-Math.floor(n);
  return {x:frac(Math.sin((i+1)*71.37)*43758.5453),y:frac(Math.sin((i+1)*27.19)*17283.713),z:frac(Math.sin((i+1)*13.17)*9173.331)};
 });
+// These paths are fixed to the viewport. Only the marker positions move during scroll.
+function makeSkyGeometry(){
+  const midX = W / 2, midY = H / 2;
+  const radius = Math.min(Math.min(W,H) * .48, 320);
+  const rx = radius * 1.18, ry = radius * .78;
+  const arcs = [Math.PI * 1.17, Math.PI * .18].map(start =>
+    Array.from({length:73}, (_,i) => {
+      const th = start + i / 72 * Math.PI * .66;
+      return [midX + Math.cos(th) * rx, midY + Math.sin(th) * ry];
+    }));
+  const ring = artSeed.slice(0,28).map(d => {
+    const ang = d.x * Math.PI * 2, rad = .96 + d.y * .24;
+    return [midX + Math.cos(ang) * rx * rad, midY + Math.sin(ang) * ry * rad, .5+d.z*1.35, .18+d.z*.5];
+  });
+  const journey = [0,1].map(j => Array.from({length:37}, (_,i) => {
+    const v = i / 36;
+    return [W*v, H*(.85-v*.68+Math.sin(v*Math.PI*2+j)*.10)];
+  }));
+  const horizon = Array.from({length:61}, (_,i) => {
+    const ang = Math.PI*.10 + i/60*Math.PI*.80;
+    return [midX+Math.cos(ang)*W*.57,H*1.24-Math.sin(ang)*H*.38];
+  });
+  const points = coords => coords.map(([x,y]) => [x*W,y*H]);
+  return {
+    arcs, ring, journey, horizon,
+    origin: points([[.14,.28],[.22,.19],[.31,.27],[.76,.70],[.85,.78],[.91,.63]]),
+    friends: points([[.18,.27],[.09,.49],[.19,.74],[.80,.30],[.91,.54],[.78,.76]])
+  };
+}
+let geometry;
+const sparks = artSeed.slice(0,42), homeDots = artSeed.slice(0,16);
+function dot(x,y,radius,alpha,color='#c4d6ff'){
+  if(alpha<.005) return;
+  cx.globalAlpha=clamp(alpha); cx.fillStyle=color;
+  cx.beginPath(); cx.arc(x,y,radius,0,Math.PI*2); cx.fill();
+}
+function line(points,a,color='#a5bde6',width=.7){
+  if(points.length<2 || a<=0) return;
+  cx.globalAlpha=clamp(a); cx.strokeStyle=color; cx.lineWidth=width;
+  cx.beginPath();
+  cx.moveTo(points[0][0],points[0][1]);
+  for(let i=1;i<points.length;i++) cx.lineTo(points[i][0],points[i][1]);
+  cx.stroke();
+}
+function connection(from,to,q,alpha){
+  cx.globalAlpha=alpha; cx.strokeStyle='#a5bde6'; cx.lineWidth=.7;
+  cx.beginPath(); cx.moveTo(from[0],from[1]);
+  cx.lineTo(lerp(from[0],to[0],q),lerp(from[1],to[1],q));
+  cx.stroke();
+}
 function nightArt(u,now){
  if(!cx)return;
  const t=RM?0:now/1000, r=Math.min(W,H), midX=W/2, midY=H/2;
- const dot=(x,y,radius,alpha,color='#c4d6ff')=>{
-  if(alpha<.005)return;cx.globalAlpha=clamp(alpha);cx.fillStyle=color;cx.beginPath();cx.arc(x,y,radius,0,Math.PI*2);cx.fill();
- };
- const line=(points,a,color='#a5bde6',width=.7)=>{
-  if(points.length<2||a<=0)return;cx.globalAlpha=clamp(a);cx.strokeStyle=color;cx.lineWidth=width;cx.beginPath();
-  points.forEach(([x,y],j)=>j?cx.lineTo(x,y):cx.moveTo(x,y));cx.stroke();
- };
- for(const s of scenes){
+ for(const s of timeline.live){
   if(u<s.start||u>s.end)continue;
   const p=clamp((u-s.start)/s.span);
   const a=s.art==='final'?easeOut(seg(p,.08,.8)):s.type==='intro'?1-smooth(seg(p,.25,1)):smooth(seg(p,0,.24))*(1-smooth(seg(p,.78,1)));
   if(a<.01)continue;
   cx.save();cx.globalCompositeOperation='screen';
   if(s.type==='intro'){
-   const R=Math.min(r*.48,320),rx=R*1.18,ry=R*.78;
-   for(let j=0;j<2;j++){
-    const pts=[];for(let i=0;i<=72;i++){const f=i/72,th=(j?Math.PI*.18:Math.PI*1.17)+f*Math.PI*.66;
-      pts.push([midX+Math.cos(th)*rx,midY+Math.sin(th)*ry]);
-    }
+   const k = clamp(Math.round((.12+.77*p)*72),0,72);
+   for(const pts of geometry.arcs){
     line(pts,a*.12,'#8eabd9');
-    const k=clamp(Math.round((.12+.77*p)*72),0,72),star=pts[k];
-    dot(star[0],star[1],1.6,a*.85,'#dbe9ff');
+    dot(pts[k][0],pts[k][1],1.6,a*.85,'#dbe9ff');
    }
-   artSeed.slice(0,28).forEach(d=>{
-    const ang=d.x*Math.PI*2,rad=.96+d.y*.24;
-    dot(midX+Math.cos(ang)*rx*rad,midY+Math.sin(ang)*ry*rad,.5+d.z*1.35,a*(.18+d.z*.5),'#d0e0fc');
-   });
+   for(const pt of geometry.ring) dot(pt[0],pt[1],pt[2],a*pt[3],'#d0e0fc');
   }else if(s.art==='origin'||s.art==='friends'){
-   // childhood / friendship: separate constellations gradually connect
-   const anchors=s.art==='friends'?[[.18,.27],[.09,.49],[.19,.74],[.80,.30],[.91,.54],[.78,.76]]:[[.14,.28],[.22,.19],[.31,.27],[.76,.70],[.85,.78],[.91,.63]];
-   for(let j=0;j<anchors.length;j+=3){
-    const pts=anchors.slice(j,j+3).map(([x,y])=>[x*W,y*H]);
-    const q=smooth(seg(p,.14,.7));
-    line([pts[0],[lerp(pts[0][0],pts[1][0],q),lerp(pts[0][1],pts[1][1],q)]],a*.25);
-    line([pts[1],[lerp(pts[1][0],pts[2][0],q),lerp(pts[1][1],pts[2][1],q)]],a*.18);
-    pts.forEach(([x,y],i)=>dot(x,y,1.35+i*.2,a*.8));
+   const pts=geometry[s.art], q=smooth(seg(p,.14,.7));
+   for(let j=0;j<pts.length;j+=3){
+    connection(pts[j],pts[j+1],q,a*.25);
+    connection(pts[j+1],pts[j+2],q,a*.18);
+    for(let i=0;i<3;i++) dot(pts[j+i][0],pts[j+i][1],1.35+i*.2,a*.8);
    }
   }else if(s.art==='birthday'){
    // tiny gold candle sparks drift upward in gently separated swarms
-   artSeed.slice(0,42).forEach((d,i)=>{
+   sparks.forEach(d=>{
     const x=midX+(d.x-.5)*Math.min(W*.94,r*1.3);
     const y=H*(.85-mod(d.y+p*.55+t*.015,1)*.65);
     const pulse=.5+.5*Math.sin(d.z*7+t*.7);
@@ -1991,13 +1302,21 @@ function nightArt(u,now){
   }else if(s.art==='time'||s.art==='becoming'){
    // traces of time orbit backwards as the user scrolls backwards
    for(let j=0;j<3;j++){
-    const pts=[];const R=r*(.37+j*.09);
+    const R=r*(.37+j*.09);
+    let x,y;
+    cx.beginPath();
     for(let i=0;i<42;i++){
      const th=p*Math.PI*1.6+j*2.15+i/41*Math.PI*.85;
-     pts.push([midX+Math.cos(th)*R,midY+Math.sin(th)*R*.77]);
+     x=midX+Math.cos(th)*R;
+     y=midY+Math.sin(th)*R*.77;
+     if(i===0) cx.moveTo(x,y);
+     else cx.lineTo(x,y);
     }
-    line(pts,a*(.13-j*.025),j===1?'#c1a6d9':'#8caced');
-    const end=pts.at(-1);dot(end[0],end[1],1.6,a*.8);
+    cx.globalAlpha=a*(.13-j*.025);
+    cx.strokeStyle=j===1?'#c1a6d9':'#8caced';
+    cx.lineWidth=.7;
+    cx.stroke();
+    dot(x,y,1.6,a*.8);
    }
   }else if(s.art==='home'||s.art==='cafe'){
    // window-like warm halos at the margins, while the sky remains black
@@ -2005,14 +1324,11 @@ function nightArt(u,now){
     const x=W*(i?.84:.16),y=H*(i?.68:.33),radius=r*(s.art==='cafe'?.22:.18);
     cx.globalAlpha=a;cx.drawImage(SPR_HOME,x-radius,y-radius,radius*2,radius*2);
    }
-   artSeed.slice(0,16).forEach(d=>dot((d.x<.5?.08+d.x*.35:.65+d.x*.30)*W,d.y*H,1+d.z,a*.30,'#f3d09c'));
+   homeDots.forEach(d=>dot((d.x<.5?.08+d.x*.35:.65+d.x*.30)*W,d.y*H,1+d.z,a*.30,'#f3d09c'));
   }else if(s.art==='journey'){
    // moving waypoints along two long curved paths across the night
    for(let j=0;j<2;j++){
-    const pts=[];for(let i=0;i<=36;i++){
-     const v=i/36, x=W*v, y=H*(.85-v*.68+Math.sin(v*Math.PI*2+j)*.10);
-     pts.push([x,y]);
-    }
+    const pts=geometry.journey[j];
     line(pts,a*.16,'#a8c1f4');
     const k=clamp(Math.round((p*.8+j*.15)*36),0,36);dot(pts[k][0],pts[k][1],2,a*.9,'#e1e9ff');
    }
@@ -2026,8 +1342,7 @@ function nightArt(u,now){
     const q=mod(d.y-p*.45,1),x=midX+(d.x-.5)*W*.97,y=H*(.97-q*.89);
     dot(x,y,.5+d.z*1.4,a*(.25+.5*d.z),i%3===0?'#f8cea4':'#c3d6fd');
    });
-   const pts=[];for(let i=0;i<=60;i++){const k=i/60,ang=Math.PI*.10+k*Math.PI*.80;pts.push([midX+Math.cos(ang)*W*.57,H*1.24-Math.sin(ang)*H*.38]);}line(pts,a*.25,'#e5c4a0',1);
-
+   line(geometry.horizon,a*.25,'#e5c4a0',1);
   }
   cx.restore();
  }
@@ -2036,6 +1351,7 @@ function nightArt(u,now){
 function sizeSky(){
   W = cv.clientWidth || innerWidth;
   H = cv.clientHeight || innerHeight;
+  geometry = makeSkyGeometry();
   const budget = 850000;
   DPR = Math.min(IS_TOUCH ? 1 : 1.25, window.devicePixelRatio || 1, Math.sqrt(budget / Math.max(1,W * H)));
   const bw = Math.max(1,Math.round(W * DPR)), bh = Math.max(1,Math.round(H * DPR));
@@ -2044,76 +1360,86 @@ function sizeSky(){
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   موتور اسکرول: اسکرول نرمِ lerp‌شده (بدون ربایش اسکرول)، رندر و کنترل‌ها
+   پیمایش داستان، رندر و کنترل‌ها
    ═══════════════════════════════════════════════════════════════════════ */
 const skyEls = { lift: $('.sky-lift'), dawn: $('.sky-dawn'), dim: $('.sky-dim') };
-const raysEl = $('#rays'), barEl = $('#bar'), progressEl = $('#progress');
+const raysEl = $('#rays'), progressEl = $('#progress');
 const fx = { dimBoost: 0, starScale: 1, motion: 1 };
 let totalPx = 1, smoothY = 0, lastTs = 0, rafId = 0, running = false, paused = false;
-let lastAria = -1, autoRaf = 0, autoCleanup = null;
-let sceneDirty = true, lastSceneY = NaN, lastSkyTs = -Infinity, lastBar = '';
-let frameCost = 0, slowFrames = 0;
+let lastAria = -1, autoScroll = null, mood = 0;
+let sceneDirty = true, lastSceneY = NaN, lastSkyTs = -Infinity;
+// Back off the decorative canvas on missed refreshes, recover after a steady run.
+let slowFrames = 0;
+let scrollChanged = true, targetY = 0;
 
+const midpoints = scenes.map(s => (s.start + s.end) * .5);
+let moodIndex = 0;
 function moodAt(u){
-  const n = scenes.length;
-  for(let i = 0; i < n; i++){
-    const s = scenes[i], c = (s.start + s.end) * .5;
-    if(u <= c){
-      if(i === 0) return s.cfg.mood || 0;
-      const pr = scenes[i - 1], pc = (pr.start + pr.end) * .5;
-      return lerp(pr.cfg.mood || 0, s.cfg.mood || 0, smooth(seg(u, pc, c)));
-    }
-  }
-  return scenes[n - 1].cfg.mood || 0;
+  while(moodIndex > 0 && u <= midpoints[moodIndex - 1]) moodIndex--;
+  while(moodIndex < scenes.length - 1 && u > midpoints[moodIndex]) moodIndex++;
+  const current = scenes[moodIndex].cfg.mood || 0;
+  if(moodIndex === 0) return current;
+  const previous = scenes[moodIndex - 1].cfg.mood || 0;
+  return lerp(previous, current, smooth(seg(u, midpoints[moodIndex - 1], midpoints[moodIndex])));
 }
 
+let skyMood, skyDim, rayAngle;
 function applySky(mood, prog, now){
-  const warm = clamp(mood), dim = clamp(-mood);
-  const dusk = clamp(dim * .86 + fx.dimBoost * .98, 0, .98);
-  skyEls.dawn.style.opacity = (Math.pow(warm,1.3)*.65).toFixed(3);
-  skyEls.lift.style.opacity = clamp(.30 + warm * .40 - dim * .32, 0, 1).toFixed(3);
-  skyEls.dim.style.opacity = dusk.toFixed(3);
-  const sway = RM ? 0 : Math.sin((now || 0) / 9000) * 2.0;
-  const ang = sway + (prog - .5) * 2.6 + tiltX * 2.0;
-  raysEl.style.opacity = (clamp(.05 + warm * .11 - dim * .09, 0, .16) * (1 - clamp(fx.dimBoost, 0, 1))).toFixed(3);
-  raysEl.style.transform = `translateX(-50%) rotate(${ang.toFixed(2)}deg)`;
+  if(skyMood !== mood || skyDim !== fx.dimBoost){
+    skyMood = mood;
+    skyDim = fx.dimBoost;
+    const warm = clamp(mood), dim = clamp(-mood);
+    skyEls.dawn.style.opacity = (Math.pow(warm,1.3)*.65).toFixed(3);
+    skyEls.lift.style.opacity = clamp(.30 + warm * .40 - dim * .32).toFixed(3);
+    skyEls.dim.style.opacity = clamp(dim * .86 + skyDim * .98, 0, .98).toFixed(3);
+    raysEl.style.opacity = (clamp(.05 + warm * .11 - dim * .09, 0, .16) * (1 - clamp(skyDim))).toFixed(3);
+  }
+  const sway = RM ? 0 : Math.sin(now / 9000) * 2;
+  const angle = (sway + (prog - .5) * 2.6 + tiltX * 2).toFixed(2);
+  if(angle !== rayAngle){
+    rayAngle = angle;
+    raysEl.style.transform = `translateX(-50%) rotate(${angle}deg)`;
+  }
 }
 
 function render(now){
   const dt = Math.min(.20, Math.max(.001, (now - lastTs) / 1000));
   lastTs = now;
-  const target = clamp(window.scrollY || window.pageYOffset || 0, 0, totalPx);
-
-  if(Math.abs(target - smoothY) > VH * 1.8) smoothY = target - Math.sign(target - smoothY) * VH * 1.8;
-  smoothY = RM ? target : smoothY + (target - smoothY) * (1 - Math.exp(-dt * 15));
-  if(Math.abs(target - smoothY) < .05) smoothY = target;
-  const sy = clamp(smoothY, 0, totalPx);
-  const prog = totalPx > 1 ? sy / totalPx : 0;
-  const u = prog * TOTAL_UNITS;
-  const mood = moodAt(u);
-
-  const moved = sceneDirty || sy !== lastSceneY;
-  if(moved){
-  sceneDirty = false; lastSceneY = sy;
-  fx.dimBoost = 0; fx.starScale = 1;
-  fx.motion = clamp(1 + Math.min(0, mood) * .46, .50, 1);
-
-  for(let i = 0; i < scenes.length; i++){
-    const s = scenes[i];
-    const live = u >= s.start - .08 && u <= s.end + .08;
-    if(live){
-      if(!s.active){ s.layer.classList.add('live'); s.layer.setAttribute('aria-hidden', 'false'); s.active = true; }
-      s.update(clamp((u - s.start) / s.span), now);
-    } else if(s.active){
-      s.layer.classList.remove('live'); s.layer.setAttribute('aria-hidden', 'true'); s.active = false;
-    }
+  const direct = RM || IS_TOUCH || autoScroll !== null;
+  if(autoScroll){ advanceScroll(now); scrollChanged = true; }
+  if(scrollChanged || sceneDirty){
+    targetY = clamp(window.scrollY, 0, totalPx);
+    scrollChanged = false;
   }
-
+  const target = targetY;
+  const delta = target - smoothY;
+  // Touch and scripted movement already have their own easing. Skip distant scenes on jumps.
+  if(direct || Math.abs(delta) < .4 || Math.abs(delta) > VH * .6){
+    smoothY = target;
+  } else {
+    smoothY += delta * -Math.expm1(-dt * 26);
+  }
+  const prog = smoothY / totalPx;
+  const u = prog * TOTAL_UNITS;
+  const moved = sceneDirty || smoothY !== lastSceneY;
+  if(moved){
+    sceneDirty = false;
+    lastSceneY = smoothY;
+    mood = moodAt(u);
+    fx.dimBoost = 0;
+    fx.starScale = 1;
+    fx.motion = clamp(1 + Math.min(0, mood) * .46, .50, 1);
+    timeline.update(u, now);
+    timeline.requestNear(u);
+    if(prog > 0 && prog < .95) warmArt();
+    if(u >= ending.start - 2) prepareScene(ending);
+    updateProgress(target / totalPx);
   }
 
   if(!RM){
-    tiltX += (tiltTX - tiltX) * (1 - Math.exp(-dt * 3));
-    tiltY += (tiltTY - tiltY) * (1 - Math.exp(-dt * 3));
+    const follow = 1 - Math.exp(-dt * 3);
+    tiltX += (tiltTX - tiltX) * follow;
+    tiltY += (tiltTY - tiltY) * follow;
   } else { tiltX = 0; tiltY = 0; }
 
   // Keep the foreground on every display refresh; only the secondary sky adapts.
@@ -2123,28 +1449,25 @@ function render(now){
     const skyDt = Number.isFinite(lastSkyTs) ? Math.min(.12,(now-lastSkyTs)/1000) : dt;
     lastSkyTs = now;
     applySky(mood, prog, now);
-    drawSky(now, skyDt, sy, totalPx, mood, fx);
+    drawSky(now, skyDt, smoothY, totalPx, mood, fx);
     nightArt(u, now);
   }
-  if(moved) requestNear(u, false);
-  if(u > .015*TOTAL_UNITS && u < .93*TOTAL_UNITS){RAVEN_ATLAS.load();WHALE_ATLAS.load();}
+}
 
-  const tp = totalPx > 1 ? clamp(target / totalPx) : 0;
-  const bar = tp.toFixed(4);
-  if(bar!==lastBar){lastBar=bar;barEl.style.transform = `scaleX(${bar})`;}
-  const pct = Math.round(tp * 100);
-  if(pct !== lastAria){ lastAria = pct; progressEl.setAttribute('aria-valuenow', String(pct)); }
-  if(pendingU!==null && Math.abs(u-pendingU)<.025) pendingU=null;
+function updateProgress(progress){
+  const pct = Math.round(progress * 100);
+  if(pct !== lastAria){
+    lastAria = pct;
+    progressEl.setAttribute('aria-valuenow', String(pct));
+  }
 }
 
 function frame(now){
   if(!running) return;
-  const t0 = performance.now(), gap = now-lastTs;
+  const gap = now - lastTs;
+  slowFrames = gap > 24 ? Math.min(30, slowFrames + 6) : Math.max(0, slowFrames - 1);
   render(now);
-  frameCost = frameCost*.9 + (performance.now()-t0)*.1;
-  slowFrames = frameCost > 9 || gap > 24 ? Math.min(24,slowFrames+2) : Math.max(0,slowFrames-1);
-  if(paused){ running = false; return; }
-  if(RM && Math.abs(clamp(window.scrollY, 0, totalPx) - smoothY) < .05){
+  if(paused || RM){
     running = false;
     return;
   }
@@ -2153,6 +1476,7 @@ function frame(now){
 function startLoop(){
   if(running || paused || document.hidden) return;
   running = true;
+  scrollChanged = true;
   lastTs = performance.now();
   rafId = requestAnimationFrame(frame);
 }
@@ -2170,68 +1494,64 @@ function engineResume(){
   startLoop();
 }
 
-const unitProbe = el('div');
-unitProbe.setAttribute('aria-hidden','true');
-unitProbe.style.cssText = 'position:fixed;top:0;left:0;width:0;visibility:hidden;pointer-events:none';
-document.body.appendChild(unitProbe);
 function measure(initial){
-  const oldRatio = totalPx > 1 ? clamp((window.scrollY || 0) / totalPx) : 0;
+  const ratio = initial ? 0 : clamp(window.scrollY / totalPx);
   VW = innerWidth;
-  VH = (stageEl && stageEl.clientHeight) || innerHeight;
+  // Keep the story length stable as mobile browser controls appear and disappear.
+  trackEl.style.height = `calc(${TOTAL_UNITS * 100}${SV} + ${innerHeight}px)`;
+  const height = trackEl.offsetHeight;
+  VH = stageEl.clientHeight || innerHeight;
   sizeSky();
-  /* مقیاس اسکرول به svh گره خورده تا جمع/باز شدن نوار آدرس داستان را جابه‌جا نکند */
-  trackEl.style.height = SV === 'svh'
-    ? `calc(${(TOTAL_UNITS * 100).toFixed(2)}svh + 100lvh)`
-    : ((TOTAL_UNITS + 1) * 100) + 'vh';
-  unitProbe.style.height = '100' + SV;
-  totalPx = Math.max(1, TOTAL_UNITS * (unitProbe.offsetHeight || innerHeight));
-  if(initial){
-    window.scrollTo(0, 0);
-    smoothY = 0; lastNearU = 1e9; requestNear(0, true);
-  } else {
-    /* با تغییر عرض (چرخش گوشی) جای کاربر در داستان حفظ می‌شود */
-    if(Math.abs(oldRatio * totalPx - (window.scrollY || 0)) > 2) window.scrollTo(0, oldRatio * totalPx);
-    smoothY = clamp(window.scrollY || 0, 0, totalPx);
+  // Freeze the measured height until the next resize so rotation can't clamp scrollY early.
+  trackEl.style.height = height + 'px';
+  totalPx = Math.max(1, height - innerHeight);
+  if(initial || Math.abs(ratio * totalPx - window.scrollY) > 1){
+    window.scrollTo(0, ratio * totalPx);
+  }
+  smoothY = clamp(window.scrollY, 0, totalPx);
+  if(autoScroll) autoScroll.lastY = window.scrollY;
+}
+
+// Keyboard and intro navigation share the render loop and use story units across resizes.
+function cancelAutoScroll(){
+  autoScroll = null;
+}
+function advanceScroll(now){
+  const { from, to, start, lastY } = autoScroll;
+  if(Math.abs(window.scrollY - lastY) > 1) return cancelAutoScroll();
+  const t = RM ? 1 : clamp((now - start) / 760);
+  window.scrollTo(0, lerp(from, to, easeInOut(t)) / TOTAL_UNITS * totalPx);
+  autoScroll.lastY = window.scrollY;
+  if(t === 1) cancelAutoScroll();
+}
+function jumpTo(to){
+  if(to > 0 && to < TOTAL_UNITS * .95) warmArt();
+  const lastY = window.scrollY;
+  autoScroll = { from: clamp(lastY / totalPx) * TOTAL_UNITS, to, start: performance.now(), lastY };
+  if(RM) advanceScroll(autoScroll.start);
+  startLoop();
+}
+function goToStory(){
+  jumpTo(timeline.anchors[1]);
+}
+function navigate(dir){
+  const u = autoScroll?.to ?? clamp(window.scrollY / totalPx) * TOTAL_UNITS;
+  const stops = timeline.anchors;
+  if(dir > 0) jumpTo(stops.find(point => point > u + .035) ?? TOTAL_UNITS);
+  else {
+    let i = stops.length - 1;
+    while(i > 0 && stops[i] >= u - .035) i--;
+    jumpTo(stops[i]);
   }
 }
 
-/* ── اسکرول خودکار نرم دکمه ورود (با توقف فوری به‌محض لمس/چرخ کاربر) ── */
-function cancelAutoScroll(){
-  pendingU=null;
-  if(autoRaf){ cancelAnimationFrame(autoRaf); autoRaf = 0; }
-  if(autoCleanup){ autoCleanup(); autoCleanup = null; }
-}
-function smoothScrollTo(toY, dur){
-  cancelAutoScroll();
-  toY = clamp(toY, 0, totalPx);
-  const from = clamp(window.scrollY || 0, 0, totalPx), t0 = performance.now();
-  const onWheel = () => cancelAutoScroll();
-  const onTouch = () => cancelAutoScroll();
-  const onKey = e => { if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].indexOf(e.key) !== -1) { pendingU=null;cancelAutoScroll(); } };
-  addEventListener('wheel', onWheel, { passive: true });
-  addEventListener('touchstart', onTouch, { passive: true });
-  addEventListener('keydown', onKey);
-  autoCleanup = () => {
-    removeEventListener('wheel', onWheel);
-    removeEventListener('touchstart', onTouch);
-    removeEventListener('keydown', onKey);
-  };
-  const step = now => {
-    const k = clamp((now - t0) / dur);
-    window.scrollTo(0, from + (toY - from) * easeInOut(k));
-    if(k < 1) autoRaf = requestAnimationFrame(step);
-    else { autoRaf = 0; if(autoCleanup){ autoCleanup(); autoCleanup = null; } }
-  };
-  autoRaf = requestAnimationFrame(step);
-}
-function goToStory(){
-  jumpTo(anchors[1].u);
-}
-
 /* ── رویدادها ── */
+for(const event of ['wheel','touchstart','pointerdown']){
+  window.addEventListener(event, cancelAutoScroll, { passive: true });
+}
 window.addEventListener('scroll', () => {
-  if(autoCleanup && autoRaf === 0) cancelAutoScroll();
-  if(RM && !paused) startLoop();
+  scrollChanged = true;
+  if(!running) startLoop();
 }, { passive: true });
 
 let resizeTimer = 0, lastRW = innerWidth, lastRH = innerHeight;
@@ -2262,7 +1582,9 @@ document.addEventListener('visibilitychange', () => {
 
 window.addEventListener('keydown', e => {
   if(!lbOpenState) {
-    if(e.target instanceof Element && e.target.closest('button,input,textarea,select,a,[role=button]')) return;
+    if(e.altKey || e.ctrlKey || e.metaKey) return;
+    if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key)) cancelAutoScroll();
+    if(e.target instanceof Element && e.target.closest('input,textarea,select,a,[contenteditable]')) return;
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){ e.preventDefault(); navigate(e.key==='ArrowLeft'?1:-1); }
     return;
   }
@@ -2292,32 +1614,6 @@ document.addEventListener('mouseleave', () => { tiltTX = 0; tiltTY = 0; });
 
 if('scrollRestoration' in history){ try { history.scrollRestoration = 'manual'; } catch(_) {} }
 
-/* پیمایش مستقیم؛ هر خاطره به موقعیت خوانا و روشن خود می‌رود. */
-const anchors = [];
-scenes.forEach((s,i)=>{
-  const n=s.photos.length; let points=[.55];
-  if(s.type==='intro') points=[0];
-  else if(s.type==='ending') points=[1];
-  else if(s.type==='eyes') points=[.78];
-  else if(s.type==='stack') points=Array.from({length:n},(_,k)=>n===1?.5:k*.58/(n-1)+.19);
-  else if(s.type==='grow') points=[.29,.70];
-  else if(s.type==='strip') points=Array.from({length:n},(_,k)=>(k+.5)/n);
-  else if(SEQ[s.type] && n>1) points=Array.from({length:n},(_,k)=>{
-    const a=k-(k>0?SEQ_OV:0), b=k+1+(k<n-1?SEQ_OV:0); return (a+(b-a)*.6)/n;
-  });
-  points.forEach((p,k)=>anchors.push({u:s.start+s.span*p,scene:i,label:s.cfg.photos?.[k]?PHOTOS[s.cfg.photos[k]]?.label:s.cfg.text||s.cfg.line2||'آغاز'}));
-});
-const faNum=new Intl.NumberFormat('fa-IR');
-let pendingU=null;
-function jumpTo(u){
-  if(RM){cancelAutoScroll();window.scrollTo(0,u/TOTAL_UNITS*totalPx);startLoop();}
-  else {smoothScrollTo(u/TOTAL_UNITS*totalPx, 950);pendingU=u;}
-}
-function navigate(dir){
-  const u=pendingU ?? (window.scrollY/totalPx*TOTAL_UNITS), eps=.035;
-  const next=dir>0 ? anchors.find(a=>a.u>u+eps)||anchors[anchors.length-1] : [...anchors].reverse().find(a=>a.u<u-eps)||anchors[0];
-  jumpTo(next.u);
-}
 function syncMotion(){
   sceneDirty = true; lastSkyTs=-Infinity;
   document.documentElement.classList.toggle('reduce-motion',RM);
@@ -2346,23 +1642,25 @@ $('#photoPicker').addEventListener('change',e=>{
     if(old)URL.revokeObjectURL(old);localUrls.set(key,url);keys.add(key);
   }
   count=keys.size;
-  $('#photoStatus').textContent=count?faNum.format(count)+' عکس انتخاب شد و در داستان نمایش داده می‌شود.':'عکسی انتخاب نشد.';
+  $('#photoStatus').textContent=count?count.toLocaleString('fa-IR')+' عکس انتخاب شد و در داستان نمایش داده می‌شود.':'عکسی انتخاب نشد.';
   e.target.value='';photoTarget=null;
 });
-for(const event of ['wheel','touchstart'])window.addEventListener(event,()=>{pendingU=null;},{passive:true});
 /* شروع */
-sizeSky();
-buildStars();
+let artRequested = false;
+function warmArt(){
+  if(artRequested) return;
+  artRequested = true;
+  RAVEN_ATLAS.load();
+  WHALE_ATLAS.load();
+}
+timeline.update(0, 0);
 measure(true);
+buildStars();
 startLoop();
-const warmArt=()=>{RAVEN_ATLAS.load();WHALE_ATLAS.load();};
-if(typeof requestIdleCallback==='function')requestIdleCallback(warmArt,{timeout:1500});
-else setTimeout(warmArt,500);
-window.addEventListener('load', () => setTimeout(() => { if(!lbOpenState){ measure(false); if(RM && !running) startLoop(); } }, 60));
 window.addEventListener('pageshow', e => {
   if(e.persisted){
     smoothY = clamp(window.scrollY || 0, 0, totalPx);
-    requestNear((smoothY / totalPx) * TOTAL_UNITS, true);
+    timeline.requestNear((smoothY / totalPx) * TOTAL_UNITS, true);
     if(!paused) startLoop();
   }
 });

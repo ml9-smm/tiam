@@ -1,53 +1,59 @@
 عکس‌ها را در همین پوشه قرار بده. نام فایل باید دقیقاً یکی از نام‌های زیر باشد.
-پسوند دلخواه از بین jpg / jpeg / png / webp مجاز است.
+سایت فقط فایل WebP هر عکس را با همین نام و حروف کوچک بارگیری می‌کند.
+برای مسیر سفارشی، مقدار src همان عکس را در js/story.js مشخص کن.
 
 کودکی:
-child1.jpg  = کودکی ۱
-child2.jpg  = کودکی ۲
-child3.jpg  = کودکی ۳
+child1.webp  = کودکی ۱
+child2.webp  = کودکی ۲
+child3.webp  = کودکی ۳
 
 تولد:
-birth1.jpg  = تولد ۱
-birth2.jpg  = تولد ۲
-birth3.jpg  = تولد ۳
+birth1.webp  = تولد ۱
+birth2.webp  = تولد ۲
+birth3.webp  = تولد ۳
+
+استایل و فرشته:
+style1.webp = استایل ۱
+style2.webp = استایل ۲
+angel1.webp = فرشته ۱
+angel2.webp = فرشته ۲
+angel3.webp = فرشته ۳
 
 نوجوانی و تغییر:
-teen1.jpg   = نوجوانی ۱
-teen2.jpg   = نوجوانی ۲
-hair.jpg    = آغاز تازه
+teen1.webp   = نوجوانی ۱
+teen2.webp   = نوجوانی ۲
+hair.webp    = آغاز تازه
+
+beauty1.webp = زیباتر از دیروز ۱
+beauty2.webp = زیباتر از دیروز ۲
 
 خانواده و کافه:
-fam1.jpg    = خانواده ۱
-fam2.jpg    = خانواده ۲
-cafe1.jpg   = کافه ۱
-cafe2.jpg   = کافه ۲
-father.jpg  = پدر
+fam1.webp    = خانواده ۱
+fam2.webp    = خانواده ۲
+cafe1.webp   = کافه ۱
+cafe2.webp   = کافه ۲
+father.webp  = پدر
 
 سفر:
-trip1.jpg   = سفر ۱
-trip2.jpg   = سفر ۲
-trip3.jpg   = سفر ۳
-trip4.jpg   = سفر ۴
-eyes.jpg    = نگاه (عکس عریض)
+trip1.webp   = سفر ۱
+trip2.webp   = سفر ۲
+trip3.webp   = سفر ۳
+trip4.webp   = سفر ۴
+eyes.webp    = نگاه (عکس عریض)
 
 مدرسه و دوستان:
-school1.jpg = مدرسه ۱
-school2.jpg = مدرسه ۲
-friends1.jpg = دوستان ۱
-friends2.jpg = دوستان ۲
-friends3.jpg = دوستان ۳
+school1.webp = مدرسه ۱
+school2.webp = مدرسه ۲
+friends1.webp = دوستان ۱
+friends2.webp = دوستان ۲
+friends3.webp = دوستان ۳
 
 روزهای آرام:
-hosp1.jpg   = روزهای آرام ۱
-hosp2.jpg   = روزهای آرام ۲
-hosp3.jpg   = روزهای آرام ۳
+hosp1.webp   = روزهای آرام ۱
+hosp2.webp   = روزهای آرام ۲
 
 امروز:
-today1.jpg  = امروز ۱
-today2.jpg  = امروز ۲
-today3.jpg  = امروز ۳
-today4.jpg  = امروز ۴
-
-مثال:
-اگر عکس کودکی اول را داری، نامش را child1.jpg بگذار و در همین پوشه photos قرار بده.
-اگر فایل تو PNG است، می‌توانی نامش را child1.png بگذاری؛ لازم نیست حتماً JPG باشد.
+today1.webp  = امروز ۱
+today2.webp  = امروز ۲
+today3.webp  = امروز ۳
+today4.webp  = امروز ۴
